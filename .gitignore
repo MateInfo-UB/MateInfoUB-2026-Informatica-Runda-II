@@ -1,0 +1,10 @@
+.vscode/
+**/GEN
+**/bin/
+**/manager
+Enunturi/*.aux
+Enunturi/*.fls
+Enunturi/*.log
+Enunturi/*.out
+Enunturi/*.gz
+Enunturi/*.fdb_latexmk
