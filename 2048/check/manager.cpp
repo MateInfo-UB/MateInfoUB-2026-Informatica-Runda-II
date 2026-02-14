@@ -23,11 +23,10 @@ const double SCORE_DISCOUNT = 0.15;
 struct Board
 {
     array<array<int, 4>, 4> board;
-    mt19937 rng;
     int testcase;
     int moves;
 
-    Board(int testcase) : board{}, rng(testcase + 33), testcase(testcase), moves(0) {}
+    Board(int testcase) : board{}, testcase(testcase), moves(0) {}
 
     bool PushLeft()
     {
@@ -145,6 +144,9 @@ struct Board
         if (max_value >= TARGET)
             return {max_value, 1.};
 
+        if (max_value == 0)
+            return {0, 0};
+
         // TARGET / 2^k => 1 - k * SCORE_DISCOUNT.
         // max_value should be a power of 2.
         assert((max_value & (max_value - 1)) == 0);
@@ -185,8 +187,6 @@ int main(int argc, char **argv)
             // Read the operation.
             string operation;
             fifo_in >> operation;
-
-            // cerr << "Operation: " << operation << endl;
 
             if (operation == "STOP")
                 break;
