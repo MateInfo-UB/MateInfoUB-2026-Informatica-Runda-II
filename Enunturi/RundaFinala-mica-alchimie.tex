@@ -1,0 +1,87 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{task}
+
+\newcommand{\contestName}{MateInfoUB}
+\newcommand{\contestDates}{TBD 2026}
+\newcommand{\contestPlace}{Facultatea de Matematic\v a-Informatic\v a}
+\newcommand{\contestRound}{Runda Final\v a}
+%\newcommand{\contestRound}{Rund\v a de Test}
+\newcommand{\statementLanguage}{Rom\^ an\v a (Oficial)}
+\newcommand{\taskShortName}{Mica Alchimie}
+
+
+\definecolor{Brown}{cmyk}{0,0.81,1,0.60}
+\definecolor{OliveGreen}{cmyk}{0.64,0,0.95,0.40}
+\definecolor{CadetBlue}{cmyk}{0.62,0.57,0.23,0}
+\definecolor{lightlightgray}{gray}{0.9}
+
+\lstset{
+% language=C++,                             % Code langugage
+basicstyle=\ttfamily,                   % Code font, Examples: \footnotesize, \ttfamily
+keywordstyle=\bfseries,        % Keywords font ('*' = uppercase)
+commentstyle=\color{gray},              % Comments font
+columns=flexible,
+% numbers=left,                           % Line nums position
+% numberstyle=\tiny,                      % Line-numbers fonts
+% stepnumber=1,                           % Step between two line-numbers
+% numbersep=5pt,                          % How far are line-numbers from code
+% backgroundcolor=\color{lightlightgray}, % Choose background color
+% frame=none,                             % A frame around the code
+% tabsize=2,                              % Default tab size
+% captionpos=b,                           % Caption-position = bottom
+% breaklines=true,                        % Automatic line breaking?
+% breakatwhitespace=false,                % Automatic breaks only at whitespace?
+% showspaces=false,                       % Dont make spaces visible
+% showtabs=true,                         % Dont make tabls visible
+}
+
+
+\setlength{\parskip}{0pt}
+
+\begin{document}
+\input{header.tex}
+
+\section*{Mica Alchimie}
+
+Universul este compus din apa, pamant, aer și foc, în diferite proporții.
+îti propui să obtii piatra filozofala. Spune cum!
+
+
+\subsection*{Constrângeri}
+
+% Cuvintele sunt formate doar din litere ale alfabetului latin și punctuație, și au o lungime de maxim $100$ de caractere.
+
+\subsection*{Exemplu}
+
+\begin{tabular}{|@{}p{0.5\textwidth}@{}|@{}p{0.5\textwidth}@{}|}
+\hline
+\multicolumn{1}{|c|}{\bfseries Input Standard (\textit{cin})} &
+\multicolumn{1}{c|}{\bfseries Output Standard (\textit{cout})} \\
+\hline
+\begin{textQuoteCell}
+10
+foc + apa => aburi
+pamant + apa + foc => lut
+foc + foc => lumina
+pamant + apa + lumina => planta
+planta + pamant => radacina
+radacina => piatra-filozofala
+\end{textQuoteCell} &
+\begin{textQuoteCell}
+foc + foc => lumina
+lumina + apa + pamant => planta
+planta + pamant => radacina
+radacina => piatra-filozofala
+\end{textQuoteCell} \\    
+\hline
+\end{tabular}
+\vspace{1em}
+
+% Nu uitați sa flushuiți output-ul după ce afișați fiecare linie, pentru ca evaluatorul (cu \texttt{cout.flush()} (C++) sau \texttt{fflush(stdout)} (C).
+
+Nu uitați să folosiți \texttt{cout.flush()} (în C++) sau
+\texttt{fflush(stdout)} (în C) după fiecare afișare.
+
+Motivul este că, în problemele interactive, programul comunică în timp real cu evaluatorul. Fără flush, textul afișat poate rămâne în buffer și nu va fi trimis imediat evaluatorului, ceea ce poate duce la blocări sau comportament nedorit. Astfel, flush asigură că evaluatorul primește output-ul în timp util, permițând comunicarea corectă și sincronizată.
+
+\end{document}
