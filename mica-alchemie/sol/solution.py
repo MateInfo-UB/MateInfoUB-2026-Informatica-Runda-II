@@ -1,3 +1,5 @@
+#! /bin/env python3
+
 from typing import Tuple
 
 nr_transitions = int(input())

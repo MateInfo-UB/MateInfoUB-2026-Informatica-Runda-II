@@ -1,2 +1,10 @@
-1
-12 76
+9
+pamant => 4
+apa + aer => 5
+apa + aer + foc + 4 + 5 => 6
+foc + 4 => 7
+apa + aer + 6 => 7
+pamant + foc + 4 => piatra-filozofala
+aer + 5 + 6 => piatra-filozofala
+apa + aer + 4 + 7 + piatra-filozofala => 9
+piatra-filozofala + aer + 4 + 5 => 9

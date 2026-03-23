@@ -18,7 +18,6 @@
 using namespace std;
 
 const int TARGET = 8192;
-const double SCORE_DISCOUNT = 0.15;
 
 struct Board
 {
@@ -141,21 +140,22 @@ struct Board
             for (int j = 0; j < 4; j++)
                 max_value = max(max_value, board[i][j]);
 
-        if (max_value >= TARGET)
-            return {max_value, 1.};
-
-        if (max_value == 0)
-            return {0, 0};
-
-        // TARGET / 2^k => 1 - k * SCORE_DISCOUNT.
-        // max_value should be a power of 2.
-        assert((max_value & (max_value - 1)) == 0);
-
-        // Get the power of 2 of the ratio.
-        int k = 31 - __builtin_clz(TARGET / max_value);
-        assert((1 << k) == TARGET / max_value);
-
-        return {max_value, max(0., 1. - k * SCORE_DISCOUNT)};
+        // Simple scoring: divide by 2 and subtract 0.1
+        if (max_value >= 8192)
+            return {max_value, 1.0};
+        else if (max_value >= 16)
+        {
+            double score = 1.0;
+            int current = 8192;
+            while (current > max_value)
+            {
+                score -= 0.1;
+                current /= 2;
+            }
+            return {max_value, score};
+        }
+        else
+            return {max_value, 0.0};
     }
 
     void DropNew()

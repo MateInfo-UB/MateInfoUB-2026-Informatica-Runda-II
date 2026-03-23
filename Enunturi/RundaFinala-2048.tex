@@ -1,5 +1,7 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{task}
+\usepackage{verbatim}
+\usepackage{array}
 
 \newcommand{\contestName}{MateInfoUB}
 \newcommand{\contestDates}{TBD 2026}
@@ -8,7 +10,6 @@
 %\newcommand{\contestRound}{Rund\v a de Test}
 \newcommand{\statementLanguage}{Rom\^ an\v a (Oficial)}
 \newcommand{\taskShortName}{2048}
-
 
 \definecolor{Brown}{cmyk}{0,0.81,1,0.60}
 \definecolor{OliveGreen}{cmyk}{0.64,0,0.95,0.40}
@@ -35,7 +36,6 @@ columns=flexible,
 % showtabs=true,                         % Dont make tabls visible
 }
 
-
 \setlength{\parskip}{0pt}
 
 \begin{document}
@@ -43,24 +43,66 @@ columns=flexible,
 
 \section*{2048}
 
-Se dă o matrice de 4x4 inițial goală. Obiectivul este sa obțineți o ceulula cu 8192. Puteți:
+\subsection*{Enunț}
+
+Se dă o matrice de 4×4 inițial goală (toate celulele au valoarea 0). Obiectivul este să obțineți o celulă cu valoarea 8192.
+
+Puteți executa următoarele acțiuni:
 
 \begin{itemize}
- \item Să cereți să apară un bloc nou de valoare 1, la pozitia (8, 8).
- \item Să mutați toată matricea într-una din cele 4 direcții (sus, jos, stânga, dreapta). Când mutați, toate blocurile se deplasează cât pot de mult în direcția aleasă. Dacă două blocuri cu aceeași valoare se ciocnesc, ele se unesc într-unul singur cu valoarea egală cu suma celor două blocuri. Atenție: un bloc se poate uni maxim o dată la fiecare mutare, si daca exista un numar impar de blocuri de aceeasi valoare intr-o linie, ultimul bloc nu se va uni.
+ \item {\bf DROP}: Cereți să apară un bloc nou de valoare 1 la poziția (4, 4). Aceasta este singura poziție unde puteți adăuga blocuri noi.
+ \item {\bf LEFT}, {\bf RIGHT}, {\bf UP}, {\bf DOWN}: Mutați toată matricea în direcția specificată. Când mutați:
+ \begin{itemize}
+  \item Toate blocurile se deplasează cât mai mult posibil în direcția aleasă.
+  \item Dacă două blocuri cu aceeași valoare se ciocnesc, ele se unesc într-unul singur cu valoarea egală cu suma celor două.
+  \item {\bf Important}: Un bloc se poate uni {\bf maxim o dată} la fiecare mutare.
+  \item Dacă există un număr impar de blocuri de aceeași valoare consecutive într-o linie/coloană, ultimul bloc nu se va uni.
+ \end{itemize}
+ \item {\bf STOP}: Terminați execuția programului (după ce ați obținut o celulă cu valoarea 8192).
 \end{itemize}
 
 \subsection*{Interacțiune}
 
-Afișați "DROP" pentru a cere un bloc nou, sau "LEFT", "RIGHT", "UP", "DOWN" pentru a muta matricea în direcția respectivă. Afisati "STOP" pentru a termina execuția programului după ce ați obținut o celulă cu valoarea 2048.
+Programul dvs. comunică cu evaluatorul prin intermediul intrării și ieșirii standard:
 
-După fiecare comandă, citiți din nou valoarea matricei.
+\begin{itemize}
+ \item Afișați {\bf "DROP"} pentru a cere un bloc nou de valoare 1 la poziția (4, 4).
+ \item Afișați {\bf "LEFT"}, {\bf "RIGHT"}, {\bf "UP"} sau {\bf "DOWN"} pentru a muta matricea în direcția specificată.
+ \item Afișați {\bf "SHOW"} pentru a cere afișarea explicită a stării curente a matricei.
+ \item Afișați {\bf "STOP"} pentru a termina execuția programului.
+ \item Afișați {\bf "SHOW"} pentru a primi înapoi starea matricei.
+ \item Nu uitați să folosiți {\bf \texttt{cout.flush()}} (în C++) sau {\bf \texttt{fflush(stdout)}} (în C) după fiecare afișare. În Python, folosiți {\bf \texttt{flush=True}} în funcția {\bf print}.
+\end{itemize}
 
 \subsection*{Constrângeri}
 
-% Cuvintele sunt formate doar din litere ale alfabetului latin și punctuație, și au o lungime de maxim $100$ de caractere.
+\begin{itemize}
+ \item Matricea este întotdeauna de dimensiune 4×4.
+ \item Valoarea inițială a tuturor celulelor este 0.
+ \item Poziția (4, 4) trebuie să fie goală (valoare 0) pentru a putea executa {\bf DROP}.
+ \item Numărul maxim de operații permise este 20'000.
+\end{itemize}
 
-\subsection*{Exemplu}
+\subsection*{Subtaskuri și Punctaj}
+
+Scorul este calculat în funcție de valoarea maximă obținută în matrice:
+
+\begin{itemize}
+ \item 8192 sau mai mult: 100 puncte
+ \item 4096: 90 puncte
+ \item 2048: 80 puncte
+ \item 1024: 70 puncte
+ \item 512: 60 puncte
+ \item 256: 50 puncte
+ \item 128: 40 puncte
+ \item 64: 30 puncte
+ \item 32: 20 puncte
+ \item 16: 10 puncte
+ \item 8 sau mai puțin: 0 puncte
+\end{itemize}
+
+\subsection*{Exemplu de Interacțiune}
+
 
 \begin{tabular}{|@{}p{0.5\textwidth}@{}|@{}p{0.5\textwidth}@{}|}
 \hline
@@ -68,37 +110,41 @@ După fiecare comandă, citiți din nou valoarea matricei.
 \multicolumn{1}{c|}{\bfseries Output Standard (\textit{cout})} \\
 \hline
 \begin{textQuoteCell}
-Buna!
 
-Ma-auzi!
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
 
-Mult-succes-la-proba!
 
-Inca-un-cuvant.
 
-Bravo!
+
+
+
+
+
+2 0 0 1
+0 0 0 0
+0 0 0 0
+0 0 0 0
 \end{textQuoteCell} &
 \begin{textQuoteCell}
+SHOW
 
-Buna!
 
-Ma-auzi!
 
-Mult-succes-la-proba!
 
-Inca-un-cuvant.
-
-Bravo!
+DROP
+UP
+DROP
+UP
+LEFT
+DROP
+UP
+SHOW
 \end{textQuoteCell} \\    
 \hline
 \end{tabular}
 \vspace{1em}
-
-% Nu uitați sa flushuiți output-ul după ce afișați fiecare linie, pentru ca evaluatorul (cu \texttt{cout.flush()} (C++) sau \texttt{fflush(stdout)} (C).
-
-Nu uitați să folosiți \texttt{cout.flush()} (în C++) sau
-\texttt{fflush(stdout)} (în C) după fiecare afișare.
-
-Motivul este că, în problemele interactive, programul comunică în timp real cu evaluatorul. Fără flush, textul afișat poate rămâne în buffer și nu va fi trimis imediat evaluatorului, ceea ce poate duce la blocări sau comportament nedorit. Astfel, flush asigură că evaluatorul primește output-ul în timp util, permițând comunicarea corectă și sincronizată.
 
 \end{document}

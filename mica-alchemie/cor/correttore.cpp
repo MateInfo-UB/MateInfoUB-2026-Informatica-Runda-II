@@ -40,7 +40,7 @@ public:
     bool is_valid_word(const string &s)
     {
         for (auto i : s)
-            if ((i > 'z' || i < 'z') && i != '-')
+            if ((i > 'z' || i < 'a') && i != '-' && (i > '9' || i < '0'))
                 return false;
         if (s.size() == 0)
             return false;
@@ -61,7 +61,7 @@ public:
             {
                 if (!is_valid_word(act))
                     throw InvalidTransition("\'" + act + "\' is not a valid word");
-                if (from.contains(act))
+                if (from.count(act))
                     throw InvalidTransition("\'" + act + "\' appears twice in a transition");
                 from.insert(act);
                 last_was_from = 1, last_was_plus = 0;
@@ -94,9 +94,9 @@ public:
 
     string EncodeFromSet(const set<string> &from_set)
     {
-
+        assert(!from_set.empty());
         string from;
-        for (auto i : from)
+        for (auto i : from_set)
             from += i + " + ";
         from.resize(from.size() - 3);
         return from;
@@ -114,7 +114,7 @@ public:
             getline(in, s);
             auto [from_set, to] = ParseTransition(s);
             string from = EncodeFromSet(from_set);
-            if (transitions[from].contains(to))
+            if (transitions[from].count(to))
             {
                 throw InvalidConfiguration("Cannot have twice \'" + from + " => " + to + '\'');
             }
@@ -124,18 +124,18 @@ public:
 
     bool IsWinning() const
     {
-        return currently_available.contains("piatra-filozofala");
+        return currently_available.count("piatra-filozofala");
     }
 
     void RunPlayerTransition(const string &line)
     {
         auto [from_set, to] = ParseTransition(line);
         for (auto s : from_set)
-            if (!currently_available.contains(s))
+            if (!currently_available.count(s))
                 throw InvalidTransition("Tried to use \'" + s + "\', but it isn't available yet");
 
         string from = EncodeFromSet(from_set);
-        if (!transitions[from].contains(to))
+        if (!transitions[from].count(to))
             throw InvalidTransition("The specified transition does not exist!");
 
         currently_available.insert(to);
@@ -162,8 +162,8 @@ int main(int argc, char **argv)
         simulator.ReadPossibleTransitions(test_in);
 
         int moves;
-        test_ok >> moves;
-        test_ok.ignore();
+        test_out >> moves;
+        test_out.ignore();
 
         string line;
         while (moves--)
@@ -199,6 +199,6 @@ int main(int argc, char **argv)
     catch (const exception &e)
     {
         cout << "0.0" << endl;
-        cerr << "e.what()" << endl;
+        cerr << "Generic error: " << e.what() << endl;
     }
 }
