@@ -1,7 +1,9 @@
 #! /bin/env python3
 
-# Read input.
+import sys
 from typing import Tuple
+
+sys.setrecursionlimit(10**7)
 
 N, M = [int(i) for i in input().split()]
 matrix = [input().split() for _ in range(N)]
