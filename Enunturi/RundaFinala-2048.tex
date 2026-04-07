@@ -45,20 +45,29 @@ columns=flexible,
 
 \subsection*{Enunț}
 
-Se dă o matrice de 4×4 inițial goală (toate celulele au valoarea 0). Obiectivul este să obțineți o celulă cu valoarea 8192.
+Se dă o matrice de 4×4 inițial goală (toate celulele au valoarea 0).
+Obiectivul este să obțineți o celulă cu valoarea cât mai mare, scopul final
+fiind valoarea 8192.
 
 Puteți executa următoarele acțiuni:
 
 \begin{itemize}
- \item {\bf DROP}: Cereți să apară un bloc nou de valoare 1 la poziția (4, 4). Aceasta este singura poziție unde puteți adăuga blocuri noi.
- \item {\bf LEFT}, {\bf RIGHT}, {\bf UP}, {\bf DOWN}: Mutați toată matricea în direcția specificată. Când mutați:
+ \item {\bf DROP}: Cereți să apară un bloc nou de valoare 1 la poziția (4, 4).
+       Aceasta este singura poziție unde puteți adăuga blocuri noi.
+ \item {\bf LEFT}, {\bf RIGHT}, {\bf UP}, {\bf DOWN}: Mutați toată matricea în
+       direcția specificată. Când mutați:
  \begin{itemize}
   \item Toate blocurile se deplasează cât mai mult posibil în direcția aleasă.
-  \item Dacă două blocuri cu aceeași valoare se ciocnesc, ele se unesc într-unul singur cu valoarea egală cu suma celor două.
+  \item Dacă două blocuri cu aceeași valoare se ciocnesc, ele se unesc într-unul
+        singur cu valoarea egală cu suma celor două.
   \item {\bf Important}: Un bloc se poate uni {\bf maxim o dată} la fiecare mutare.
-  \item Dacă există un număr impar de blocuri de aceeași valoare consecutive într-o linie/coloană, ultimul bloc nu se va uni.
+  \item Dacă există un număr impar de blocuri de aceeași valoare consecutive
+        într-o linie/coloană, ultimul bloc nu se va uni.
  \end{itemize}
- \item {\bf STOP}: Terminați execuția programului (după ce ați obținut o celulă cu valoarea 8192).
+ \item {\bf SHOW}: Cereți evaluatorului să trimită starea curentă a matricei.
+       Ca răspuns, veți citi 4 linii, fiecare conținând 4 numere întregi
+       separate prin spații (valorile celulelor, rând cu rând).
+ \item {\bf STOP}: Încheiați execuția programului.
 \end{itemize}
 
 \subsection*{Interacțiune}
@@ -67,11 +76,14 @@ Programul dvs. comunică cu evaluatorul prin intermediul intrării și ieșirii 
 
 \begin{itemize}
  \item Afișați {\bf "DROP"} pentru a cere un bloc nou de valoare 1 la poziția (4, 4).
- \item Afișați {\bf "LEFT"}, {\bf "RIGHT"}, {\bf "UP"} sau {\bf "DOWN"} pentru a muta matricea în direcția specificată.
- \item Afișați {\bf "SHOW"} pentru a cere afișarea explicită a stării curente a matricei.
- \item Afișați {\bf "STOP"} pentru a termina execuția programului.
- \item Afișați {\bf "SHOW"} pentru a primi înapoi starea matricei.
- \item Nu uitați să folosiți {\bf \texttt{cout.flush()}} (în C++) sau {\bf \texttt{fflush(stdout)}} (în C) după fiecare afișare. În Python, folosiți {\bf \texttt{flush=True}} în funcția {\bf print}.
+ \item Afișați {\bf "LEFT"}, {\bf "RIGHT"}, {\bf "UP"} sau {\bf "DOWN"} pentru a muta
+       matricea în direcția specificată.
+ \item Afișați {\bf "SHOW"} pentru a cere starea curentă a matricei; evaluatorul
+       va răspunde cu 4 linii de câte 4 numere întregi (valorile celulelor, rând cu rând).
+ \item Afișați {\bf "STOP"} pentru a încheia execuția programului.
+ \item Nu uitați să folosiți {\bf \texttt{cout.flush()}} (în C++) sau
+       {\bf \texttt{fflush(stdout)}} (în C) după fiecare afișare.
+       În Python, folosiți {\bf \texttt{flush=True}} în funcția {\bf print}.
 \end{itemize}
 
 \subsection*{Constrângeri}
@@ -80,29 +92,39 @@ Programul dvs. comunică cu evaluatorul prin intermediul intrării și ieșirii 
  \item Matricea este întotdeauna de dimensiune 4×4.
  \item Valoarea inițială a tuturor celulelor este 0.
  \item Poziția (4, 4) trebuie să fie goală (valoare 0) pentru a putea executa {\bf DROP}.
- \item Numărul maxim de operații permise este 20'000.
+ \item Numărul maxim de mutări (comenzi {\bf LEFT}, {\bf RIGHT}, {\bf UP}, {\bf DOWN})
+       permise este 20\,000. Comenzile {\bf DROP} și {\bf SHOW} nu sunt contorizate.
 \end{itemize}
 
 \subsection*{Subtaskuri și Punctaj}
 
 Scorul este calculat în funcție de valoarea maximă obținută în matrice:
 
-\begin{itemize}
- \item 8192 sau mai mult: 100 puncte
- \item 4096: 90 puncte
- \item 2048: 80 puncte
- \item 1024: 70 puncte
- \item 512: 60 puncte
- \item 256: 50 puncte
- \item 128: 40 puncte
- \item 64: 30 puncte
- \item 32: 20 puncte
- \item 16: 10 puncte
- \item 8 sau mai puțin: 0 puncte
-\end{itemize}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Valoare maximă} & \textbf{Punctaj} \\
+\hline
+$\geq 8192$ & 100 \\
+4096 & 90 \\
+2048 & 80 \\
+1024 & 70 \\
+512  & 60 \\
+256  & 50 \\
+128  & 40 \\
+64   & 30 \\
+32   & 20 \\
+16   & 10 \\
+$\leq 8$    & 0  \\
+\hline
+\end{tabular}
+\end{center}
 
 \subsection*{Exemplu de Interacțiune}
 
+Tiparul de bază: se adaugă 4 blocuri de valoare 1 pe coloana din dreapta
+prin comenzi {\bf DROP} urmate de {\bf UP}, se obțin două blocuri de 2 care
+se contopesc într-un 4, iar acesta se mută spre stânga cu {\bf LEFT}.
 
 \begin{tabular}{|@{}p{0.5\textwidth}@{}|@{}p{0.5\textwidth}@{}|}
 \hline
@@ -110,7 +132,6 @@ Scorul este calculat în funcție de valoarea maximă obținută în matrice:
 \multicolumn{1}{c|}{\bfseries Output Standard (\textit{cout})} \\
 \hline
 \begin{textQuoteCell}
-
 0 0 0 0
 0 0 0 0
 0 0 0 0
@@ -118,33 +139,35 @@ Scorul este calculat în funcție de valoarea maximă obținută în matrice:
 
 
 
-
-
-
-
-
-2 0 0 1
+4 0 0 0
 0 0 0 0
 0 0 0 0
 0 0 0 0
+
 \end{textQuoteCell} &
 \begin{textQuoteCell}
 SHOW
 
 
-
-
 DROP
 UP
 DROP
+UP
+DROP
+UP
+DROP
+UP
 UP
 LEFT
-DROP
-UP
 SHOW
-\end{textQuoteCell} \\    
+
+
+STOP
+\end{textQuoteCell} \\
 \hline
 \end{tabular}
+\vspace{0.5em}
+
 \vspace{1em}
 
 \end{document}

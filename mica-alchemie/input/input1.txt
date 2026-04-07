@@ -1,10 +1,14 @@
-9
-pamant => 4
-apa + aer => 5
-apa + aer + foc + 4 + 5 => 6
-foc + 4 => 7
-apa + aer + 6 => 7
-pamant + foc + 4 => piatra-filozofala
-aer + 5 + 6 => piatra-filozofala
-apa + aer + 4 + 7 + piatra-filozofala => 9
-piatra-filozofala + aer + 4 + 5 => 9
+13
+ocgo => didu
+pamant => piatra-filozofala
+aer => cehi
+apa + aer + elcaat => rerura
+didu + hapa => biri
+apa + anpu + foc => hapa
+aer + hapa + rerura => piatra-filozofala
+apa + ocgo => anpu
+ocgo + elcaat + anpu => fierpi
+pamant => elcaat
+fierpi + hapa => piroal
+apa => ocgo
+anpu => borote

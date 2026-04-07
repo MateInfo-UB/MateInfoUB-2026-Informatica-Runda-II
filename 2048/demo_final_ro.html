@@ -213,7 +213,7 @@
         <h3>Cum se folosește acest demo:</h3>
         <ul>
             <li>Introduceți comenzi în zona de text (câte una pe linie): LEFT, RIGHT, UP, DOWN, DROP, STOP</li>
-            <li>Apăsați "Rulează Comenzi" pentru a executa secvența</li>
+            <li>Apăsați "Rulează Comenzi" pentru a executa secvența (tabla se resetează automat)</li>
             <li>Alegeți viteza de simulare: 1 comandă/secundă, 10 comenzi/secundă sau instant</li>
             <li>Tabla de joc (4×4) se actualizează după fiecare comandă</li>
             <li>DROP adaugă o nouă piesă (valoare 1) la poziția (4,4) - colțul din dreapta jos</li>
@@ -245,8 +245,7 @@ RIGHT
             </div>
             
             <div class="controls">
-                <button id="newGame" onclick="newGame()">Joc Nou</button>
-                <button id="runCommands" onclick="runCommands()" disabled>Rulează Comenzi</button>
+                <button id="runCommands" onclick="runCommands()">Rulează Comenzi</button>
                 <button id="stopCommands" onclick="stopCommands()" disabled>Oprește</button>
                 <button id="clear" onclick="clearCommands()" disabled>Șterge</button>
             </div>
@@ -276,10 +275,17 @@ RIGHT
         
         // Initialize the game
         function init() {
-            // Start a new game automatically
-            newGame();
+            board = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
+            moves = 0;
+            gameActive = true;
+            updateBoard();
+            updateStatus('Introduceți comenzi și apăsați Rulează.', 'info');
+            document.getElementById('commands').disabled = false;
+            document.getElementById('stopCommands').disabled = true;
+            document.getElementById('clear').disabled = false;
+            document.getElementById('commands').focus();
         }
-        
+
         // Set execution speed
         function setSpeed(newSpeed) {
             speed = newSpeed;
@@ -316,34 +322,6 @@ RIGHT
                     currentCommandIndex++;
                 }, speed);
             }
-        }
-        
-        // Start a new game
-        function newGame() {
-            board = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
-            moves = 0;
-            gameActive = true;
-            currentCommandIndex = 0;
-            
-            // Clear any running execution
-            if (executionInterval) {
-                clearInterval(executionInterval);
-                executionInterval = null;
-            }
-            
-            updateBoard();
-            updateStatus('Jocul a început. Introduceți comenzi și apăsați Rulează.', 'info');
-            
-            // Enable controls
-            document.getElementById('commands').disabled = false;
-            document.getElementById('runCommands').disabled = false;
-            document.getElementById('stopCommands').disabled = true;
-            document.getElementById('clear').disabled = false;
-            document.getElementById('newGame').disabled = false;
-            
-            // Clear and focus commands textarea
-            document.getElementById('commands').value = '';
-            document.getElementById('commands').focus();
         }
         
         // Stop running commands
@@ -389,12 +367,18 @@ RIGHT
         // Run commands
         function runCommands() {
             parseCommands();
-            
+
             if (commands.length === 0) {
                 updateStatus('Nici o comandă de executat', 'error');
                 return;
             }
-            
+
+            // Reset board state before each run
+            board = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
+            moves = 0;
+            gameActive = true;
+            updateBoard();
+
             if (executionInterval) {
                 clearInterval(executionInterval);
                 executionInterval = null;
@@ -453,6 +437,9 @@ RIGHT
                     pushDown();
                 } else if (command === 'DROP') {
                     dropNew();
+                } else if (command === 'SHOW') {
+                    // In the real contest, SHOW triggers the manager to send back the board state.
+                    // In this demo, the board is always visible, so SHOW is a no-op.
                 } else if (command === 'STOP') {
                     gameActive = false;
                     updateStatus('Jocul oprit.', 'info');
@@ -460,6 +447,8 @@ RIGHT
                         clearInterval(executionInterval);
                         executionInterval = null;
                     }
+                    document.getElementById('runCommands').disabled = false;
+                    document.getElementById('stopCommands').disabled = true;
                 } else {
                     updateStatus('Comandă necunoscută: ' + command, 'error');
                 }
@@ -507,6 +496,8 @@ RIGHT
                     clearInterval(executionInterval);
                     executionInterval = null;
                 }
+                document.getElementById('runCommands').disabled = false;
+                document.getElementById('stopCommands').disabled = true;
             }
         }
         
