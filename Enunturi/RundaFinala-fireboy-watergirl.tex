@@ -21,18 +21,6 @@ basicstyle=\ttfamily,                   % Code font, Examples: \footnotesize, \t
 keywordstyle=\bfseries,        % Keywords font ('*' = uppercase)
 commentstyle=\color{gray},              % Comments font
 columns=flexible,
-% numbers=left,                           % Line nums position
-% numberstyle=\tiny,                      % Line-numbers fonts
-% stepnumber=1,                           % Step between two line-numbers
-% numbersep=5pt,                          % How far are line-numbers from code
-% backgroundcolor=\color{lightlightgray}, % Choose background color
-% frame=none,                             % A frame around the code
-% tabsize=2,                              % Default tab size
-% captionpos=b,                           % Caption-position = bottom
-% breaklines=true,                        % Automatic line breaking?
-% breakatwhitespace=false,                % Automatic breaks only at whitespace?
-% showspaces=false,                       % Dont make spaces visible
-% showtabs=true,                         % Dont make tabls visible
 }
 
 
@@ -43,39 +31,94 @@ columns=flexible,
 
 \section*{Fireboy \& Watergirl}
 
+\subsection*{Enun\c t}
+
+Fireboy \c si Watergirl se afl\u a \^ intr-un labirint reprezentat ca o matrice cu $N$ linii \c si $M$ coloane.
+Cei doi se mi\c sc\u a \textbf{simultan}, c\^ ate un pas pe r\^ and, \^ in una din cele patru direc\c tii
+cardinale (sus, jos, st\^ anga, dreapta) sau pot r\u am\^ ane pe loc.
+Scopul lor este ca Fireboy s\u a ajung\u a la ie\c sirea sa, iar Watergirl la ie\c sirea ei,
+\textbf{simultan} (în acela\c si pas).
+
+Fiecare celul\u a a matricei este de unul dintre urm\u atoarele tipuri:
+
+\begin{center}
+\begin{tabular}{|c|l|}
+\hline
+\textbf{Valoare} & \textbf{Semnifica\c tie} \\
+\hline
+\texttt{.}    & Celul\u a liber\u a \\
+\texttt{\#}   & Perete (de netrecut de ambii juc\u atori) \\
+\texttt{B}    & Pozi\c tia ini\c tial\u a a lui Fireboy \\
+\texttt{G}    & Pozi\c tia ini\c tial\u a a lui Watergirl \\
+\texttt{IB}   & Ie\c sirea lui Fireboy \\
+\texttt{IG}   & Ie\c sirea lui Watergirl \\
+\texttt{F}    & Foc --- Watergirl nu poate intra \^ in aceast\u a celul\u a \\
+\texttt{A}    & Ap\u a --- Fireboy nu poate intra \^ in aceast\u a celul\u a \\
+\texttt{U}\textit{k} & U\c s\u a cu num\u arul $k$ (blocat\u a dac\u a butonul corespunz\u ator nu este ap\u asat) \\
+\texttt{B}\textit{k} & Buton cu num\u arul $k$ (deschide u\c sa \texttt{U}\textit{k}) \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5em}
+\textbf{Mecanismul u\c silor:}
+Un juc\u ator poate intra pe celula u\c sii \texttt{U}\textit{k} \^ intr-un pas
+\textbf{numai dac\u a}, la sf\^ ar\c situl acelui pas, cel\u alalt juc\u ator se afl\u a pe celula
+butonului \texttt{B}\textit{k}.
+Cel\u alalt juc\u ator poate fie s\u a se mute pe buton chiar \^ in acel pas,
+fie s\u a fi ajuns deja acolo anterior \c si s\u a r\u am\^ an\u a pe loc (folosind \texttt{.}).
+
+\textbf{Condi\c tia de victorie:}
+Jocul se termin\u a cu succes c\^ and, la sf\^ ar\c situl aceluia\c si pas,
+Fireboy se afl\u a pe \texttt{IB} \c si Watergirl se afl\u a pe \texttt{IG}.
+Nu este necesar ca cei doi s\u a ajung\u a la ie\c siri simultan ---
+unul poate s\u a ajung\u a mai devreme \c si s\u a a\c stepte acolo (folosind \texttt{.})
+p\^ an\u a c\^ and cel\u alalt \^ \i l ajunge din urm\u a.
+
+Cei doi juc\u atori pot ocupa aceea\c si celul\u a f\u ar\u a restric\c tii.
+
+Se garanteaz\u a c\u a exist\u a \^ intotdeauna o solu\c tie.
+
+\subsection*{Date de intrare}
+
+Prima linie con\c tine dou\u a numere \^ intregi $N$ \c si $M$, dimensiunile matricei.
+Urmeaz\u a $N$ linii, fiecare con\c tin\^ and $M$ valori separate prin spa\c tii,
+reprezent\^ and tipul fiec\u arei celule.
+
+\subsection*{Date de ie\c sire}
+
+Pe prima linie, afi\c sa\c ti num\u arul $K$ de pa\c si.
+Pe a doua linie, afi\c sa\c ti un \c sir de $K$ caractere reprezent\^ and mi\c sc\u arile lui Fireboy.
+Pe a treia linie, afi\c sa\c ti un \c sir de $K$ caractere reprezent\^ and mi\c sc\u arile lui Watergirl.
+
+Fiecare caracter de mi\c scare este unul din: \texttt{U} (sus), \texttt{D} (jos),
+\texttt{L} (st\^ anga), \texttt{R} (dreapta), \texttt{.} (stai pe loc).
+
+Orice solu\c tie valid\u a este acceptat\u a (nu se cere num\u arul minim de pa\c si).
+
+\subsection*{Constr\^ ang\^ eri}
+
 \begin{itemize}
-    \item Fireboy nu poate trece prin apa, watergirl nu poate trece prin foc.
-    \item Cei 2 se pot afla in aceeasi celula.
-    \item Exista uși, care sunt actionate plasandu-ne pe anumite celule.
+  \item $1 \leq N, M \leq 20$
+  \item Exist\u a exact un \texttt{B}, un \texttt{G}, un \texttt{IB} \c si un \texttt{IG} \^ in matrice
+  \item Fiecare u\c s\u a \texttt{U}\textit{k} are exact un buton corespunz\u ator \texttt{B}\textit{k}
+  \item Num\u arul de perechi u\c s\u a--buton este cel mult $4$
+  \item Se garanteaz\u a c\u a exist\u a o solu\c tie
 \end{itemize}
 
-O celulă poate fi:
-\begin{itemize}
-    \item '.' - Libera.
-    \item 'B' - Fireboy.
-    \item 'G' - Watergirl.
-    \item '\#' - Blocata.
-    \item 'UXXX' - Ușa XXX.
-    \item 'BXXX' - Buton XXX.
-    \item 'IB' - Iesirea lui Fireboy.
-    \item 'IG' - Iesirea lui Watergirl.
-    \item 'A' - Apa.
-    \item 'F' - Foc.
-\end{itemize}
+\subsection*{Subtaskuri \c si Punctaj}
 
-Input: Se da matreicea.
-Output: Afișati actiunile fiecarui jucator.
-
-
-\subsection*{Interacțiune}
-
-Afișați "DROP" pentru a cere un bloc nou, sau "LEFT", "RIGHT", "UP", "DOWN" pentru a muta matricea în direcția respectivă. Afisati "STOP" pentru a termina execuția programului după ce ați obținut o celulă cu valoarea 2048.
-
-După fiecare comandă, citiți din nou valoarea matricei.
-
-\subsection*{Constrângeri}
-
-% Cuvintele sunt formate doar din litere ale alfabetului latin și punctuație, și au o lungime de maxim $100$ de caractere.
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Subtask} & \textbf{Constr\^ ang\^ eri suplimentare} & \textbf{Punctaj} \\
+\hline
+1 & $N, M \leq 6$; f\u ar\u a u\c si, ap\u a sau foc & 30 \\
+2 & $N, M \leq 13$; cel mult 2 perechi u\c s\u a--buton & 30 \\
+3 & F\u ar\u a constr\^ ang\^ eri suplimentare & 40 \\
+\hline
+\end{tabular}
+\end{center}
 
 \subsection*{Exemplu}
 
@@ -86,26 +129,26 @@ După fiecare comandă, citiți din nou valoarea matricei.
 \hline
 \begin{textQuoteCell}
 6 4
-G  .  B  .
-.  #  .  B1
-U1 #  .  #
-F  #  A  .
-B2 #  #  U2
-.  IB IG . 
+G . B .
+. # . B1
+U1 # . #
+F # A .
+B2 # # U2
+. IB IG .
 \end{textQuoteCell} &
 \begin{textQuoteCell}
-L L D . D D D . D R .
-R R R D L D D R D D L
-\end{textQuoteCell} \\    
+11
+LLDDDDUD.DR
+RRDRLDDRDDL
+\end{textQuoteCell} \\
 \hline
 \end{tabular}
 \vspace{1em}
 
-% Nu uitați sa flushuiți output-ul după ce afișați fiecare linie, pentru ca evaluatorul (cu \texttt{cout.flush()} (C++) sau \texttt{fflush(stdout)} (C).
-
-Nu uitați să folosiți \texttt{cout.flush()} (în C++) sau
-\texttt{fflush(stdout)} (în C) după fiecare afișare.
-
-Motivul este că, în problemele interactive, programul comunică în timp real cu evaluatorul. Fără flush, textul afișat poate rămâne în buffer și nu va fi trimis imediat evaluatorului, ceea ce poate duce la blocări sau comportament nedorit. Astfel, flush asigură că evaluatorul primește output-ul în timp util, permițând comunicarea corectă și sincronizată.
+\textbf{Explica\c tie:}
+Fireboy porne\c ste din \texttt{(0,2)} \c si Watergirl din \texttt{(0,0)} (indexare de la 0).
+La pa\c sul 7 (al 8-lea pas, indexat de la 0), Fireboy se afl\u a pe butonul \texttt{B2} la \texttt{(4,0)},
+iar Watergirl se afl\u a pe \texttt{(4,0)} simultan --- \^ in acel pas Watergirl intr\u a pe u\c sa \texttt{U2}.
+Ambii ajung la ie\c sirile lor (\texttt{IB} la \texttt{(5,1)} \c si \texttt{IG} la \texttt{(5,2)}) \^ in acela\c si pas.
 
 \end{document}

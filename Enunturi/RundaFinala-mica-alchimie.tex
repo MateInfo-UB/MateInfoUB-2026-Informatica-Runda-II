@@ -21,18 +21,6 @@ basicstyle=\ttfamily,                   % Code font, Examples: \footnotesize, \t
 keywordstyle=\bfseries,        % Keywords font ('*' = uppercase)
 commentstyle=\color{gray},              % Comments font
 columns=flexible,
-% numbers=left,                           % Line nums position
-% numberstyle=\tiny,                      % Line-numbers fonts
-% stepnumber=1,                           % Step between two line-numbers
-% numbersep=5pt,                          % How far are line-numbers from code
-% backgroundcolor=\color{lightlightgray}, % Choose background color
-% frame=none,                             % A frame around the code
-% tabsize=2,                              % Default tab size
-% captionpos=b,                           % Caption-position = bottom
-% breaklines=true,                        % Automatic line breaking?
-% breakatwhitespace=false,                % Automatic breaks only at whitespace?
-% showspaces=false,                       % Dont make spaces visible
-% showtabs=true,                         % Dont make tabls visible
 }
 
 
@@ -43,13 +31,68 @@ columns=flexible,
 
 \section*{Mica Alchimie}
 
-Universul este compus din apa, pamant, aer și foc, în diferite proporții.
-îti propui să obtii piatra filozofala. Spune cum!
+\subsection*{Enun\c t}
 
+Conform alchimi\c stilor medievali, universul este compus din patru elemente de baz\u a:
+\textbf{apa}, \textbf{aer}, \textbf{pamant} \c si \textbf{foc}.
+Plec\^ and de la aceste elemente, se pot realiza reac\c tii alchimice pentru a ob\c tine noi substan\c te.
 
-\subsection*{Constrângeri}
+Vi se d\u a o list\u a de $T$ reac\c tii, fiecare de forma:
+\begin{center}
+\texttt{elem$_1$ + elem$_2$ + $\ldots$ + elem$_k$ => rezultat}
+\end{center}
+care descrie c\u a, dac\u a ave\c ti simultan la dispozi\c tie elementele
+$\texttt{elem}_1, \texttt{elem}_2, \ldots, \texttt{elem}_k$,
+pute\c ti ob\c tine elementul \texttt{rezultat}.
+\textbf{Elementele nu se consum\u a} la aplicarea unei reac\c tii ---
+odat\u a ob\c tinut, un element r\u am\^ ane disponibil pentru reac\c tiile ulterioare.
 
-% Cuvintele sunt formate doar din litere ale alfabetului latin și punctuație, și au o lungime de maxim $100$ de caractere.
+Obiectivul vostru este s\u a determina\c ti o secven\c t\u a de reac\c tii care duce,
+pornind de la cele patru elemente de baz\u a, la ob\c tinerea elementului
+\textbf{piatra-filozofala}.
+
+\subsection*{Date de intrare}
+
+Prima linie con\c tine num\u arul \^ intreg $T$.
+Urmeaz\u a $T$ linii, fiecare descriind o reac\c tie \^ in formatul de mai sus.
+Niciun element nu apare de dou\u a ori pe partea st\^ ang\u a a aceleia\c si reac\c tii.
+
+\subsection*{Date de ie\c sire}
+
+Pe prima linie, afi\c sa\c ti num\u arul $K$ de reac\c tii din secven\c ta voastr\u a.
+Urmeaz\u a $K$ linii, fiecare con\c tin\^ and o reac\c tie (dintre cele $T$ reac\c tii disponibile),
+\^ in ordinea aplic\u arii lor, astfel \^ inc\^ at la momentul aplic\u arii fiec\u arei reac\c tii
+toate elementele din st\^ anga s\u a fie deja disponibile, iar la final
+\textbf{piatra-filozofala} s\u a fie disponibil\u a.
+
+Orice secven\c t\u a valid\u a este acceptat\u a.
+
+\subsection*{Constr\^ ang\^ eri}
+
+\begin{itemize}
+  \item $1 \leq T \leq 20\,000$
+  \item Num\u arul total de elemente distincte este cel mult $N \leq 10\,000$
+        (inclusiv cele patru elemente de baz\u a)
+  \item Fiecare reac\c tie are cel mult $C \leq 100$ elemente pe partea st\^ ang\u a
+  \item Numele elementelor sunt formate din litere mici ale alfabetului latin,
+        cifre \c si cratim\u a (\texttt{-}), cu lungime de cel mult $20$ de caractere
+  \item Se garanteaz\u a c\u a \textbf{piatra-filozofala} poate fi ob\c tinut\u a
+        pornind de la cele patru elemente de baz\u a
+\end{itemize}
+
+\subsection*{Subtaskuri \c si Punctaj}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Subtask} & \textbf{Constr\^ ang\^ eri suplimentare} & \textbf{Punctaj} \\
+\hline
+1 & $T \leq 50$, $N \leq 50$ & 20 \\
+2 & $T \leq 1\,000$, $N \leq 1\,000$ & 30 \\
+3 & F\u ar\u a constr\^ ang\^ eri suplimentare & 50 \\
+\hline
+\end{tabular}
+\end{center}
 
 \subsection*{Exemplu}
 
@@ -59,29 +102,31 @@ Universul este compus din apa, pamant, aer și foc, în diferite proporții.
 \multicolumn{1}{c|}{\bfseries Output Standard (\textit{cout})} \\
 \hline
 \begin{textQuoteCell}
-10
-foc + apa => aburi
-pamant + apa + foc => lut
-foc + foc => lumina
-pamant + apa + lumina => planta
-planta + pamant => radacina
-radacina => piatra-filozofala
+8
+apa + foc => aburi
+aer + pamant => noroi
+aburi + noroi => ceata
+foc + pamant => carbune
+ceata + carbune => piatra-filozofala
+apa + aer => vant
+foc + vant => lumina
+pamant + aer + foc => taran
 \end{textQuoteCell} &
 \begin{textQuoteCell}
-foc + foc => lumina
-lumina + apa + pamant => planta
-planta + pamant => radacina
-radacina => piatra-filozofala
-\end{textQuoteCell} \\    
+5
+apa + foc => aburi
+aer + pamant => noroi
+aburi + noroi => ceata
+foc + pamant => carbune
+ceata + carbune => piatra-filozofala
+\end{textQuoteCell} \\
 \hline
 \end{tabular}
 \vspace{1em}
 
-% Nu uitați sa flushuiți output-ul după ce afișați fiecare linie, pentru ca evaluatorul (cu \texttt{cout.flush()} (C++) sau \texttt{fflush(stdout)} (C).
-
-Nu uitați să folosiți \texttt{cout.flush()} (în C++) sau
-\texttt{fflush(stdout)} (în C) după fiecare afișare.
-
-Motivul este că, în problemele interactive, programul comunică în timp real cu evaluatorul. Fără flush, textul afișat poate rămâne în buffer și nu va fi trimis imediat evaluatorului, ceea ce poate duce la blocări sau comportament nedorit. Astfel, flush asigură că evaluatorul primește output-ul în timp util, permițând comunicarea corectă și sincronizată.
+\textbf{Explica\c tie:} Cele trei reac\c tii de la final
+(\texttt{vant}, \texttt{lumina}, \texttt{taran})
+nu sunt necesare pentru a ob\c tine \textbf{piatra-filozofala} \c si nu apar \^ in output.
+Ordinea reac\c tiilor din output poate varia; orice secven\c t\u a valid\u a este acceptat\u a.
 
 \end{document}

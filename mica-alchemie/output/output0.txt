@@ -1,7 +1,8 @@
-6
-pamant => 4
-aer => 5
-4 => 6
-apa => 7
-foc => piatra-filozofala
-piatra-filozofala => 9
+7
+foc => erci
+foc => agus
+foc => been
+apa + aer => teus
+erci + aer => piatra-filozofala
+pamant + teus => beralu
+been + aer => riag
