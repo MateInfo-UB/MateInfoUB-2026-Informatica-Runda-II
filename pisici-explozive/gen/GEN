@@ -1,0 +1,28 @@
+# Pisici Explozive - Test cases
+# Generator: generatore.py <seed> <max_n> <alphabet>
+
+# Subtask 1 (10pts): only S cards
+#ST: 10
+#STNAME: only-s
+1 1000000 S
+
+# Subtask 2 (30pts): N <= 30
+#ST: 30
+#STNAME: small-n
+2 20 SEA
+3 20 SEA
+4 20 SEA
+
+# Subtask 3 (30pts): no S cards
+#ST: 30
+#STNAME: no-s
+5 1000000 EA
+6 1000000 EA
+7 1000000 EA
+
+# Subtask 4 (30pts): no additional restrictions
+#ST: 30
+#STNAME: full
+8 1000000 SEA
+9 1000000 SEA
+10 1000000 SEA

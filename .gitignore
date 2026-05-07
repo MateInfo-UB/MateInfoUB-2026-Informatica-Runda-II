@@ -1,7 +1,11 @@
 .vscode/
-**/GEN
 **/bin/
+**/input/
+**/output/
 **/manager
+**/sol/*
+!**/sol/*.cpp
+!**/sol/*.py
 Enunturi/*.aux
 Enunturi/*.fls
 Enunturi/*.log

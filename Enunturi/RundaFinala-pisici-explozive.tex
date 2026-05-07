@@ -1,0 +1,158 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{task}
+
+\newcommand{\contestName}{MateInfoUB}
+\newcommand{\contestDates}{TBD 2026}
+\newcommand{\contestPlace}{Facultatea de Matematic\v a-Informatic\v a}
+\newcommand{\contestRound}{Runda Final\v a}
+%\newcommand{\contestRound}{Rund\v a de Test}
+\newcommand{\statementLanguage}{Rom\^ an\v a (Oficial)}
+\newcommand{\taskShortName}{Pisici Explozive}
+
+
+\definecolor{Brown}{cmyk}{0,0.81,1,0.60}
+\definecolor{OliveGreen}{cmyk}{0.64,0,0.95,0.40}
+\definecolor{CadetBlue}{cmyk}{0.62,0.57,0.23,0}
+\definecolor{lightlightgray}{gray}{0.9}
+
+\lstset{
+basicstyle=\ttfamily,
+keywordstyle=\bfseries,
+commentstyle=\color{gray},
+columns=flexible,
+}
+
+
+\setlength{\parskip}{0pt}
+
+\begin{document}
+\input{header.tex}
+
+\section*{Pisici Explozive}
+
+\subsection*{Enun\c t}
+
+Doi juc\u atori, \textbf{Juc\u atorul 1} \c si \textbf{Juc\u atorul 2}, joac\u a un joc de c\u ar\c ti.
+Pe mas\u a se afl\u a un pachet de $N$ c\u ar\c ti a\c sezate fa\c t\u a \^ in sus, \^ in ordine
+(ambii juc\u atori v\u ad toate c\u ar\c tile).
+Juc\u atorul 1 \^ incepe primul, iar juc\u atorii \^ i\c si alterneaz\u a r\^ andurile.
+
+Pe r\^ andul t\u au, iei una sau mai multe c\u ar\c ti de la v\^ arful pachetului,
+respct\^ and urm\u atoarele reguli \textbf{pentru fiecare carte luat\u a}:
+
+\begin{center}
+\begin{tabular}{|c|l|}
+\hline
+\textbf{Carte} & \textbf{Efect} \\
+\hline
+\texttt{S} (sigur\u a) & Po\c ti s\u a te opre\c sti sau s\u a mai iei o carte. \\
+\texttt{E} (exploziv\u a) & \textit{Trebuie} s\u a mai iei o carte (dac\u a pachetul nu este gol). \\
+\texttt{A} (atac) & \textit{Trebuie} s\u a te opre\c sti imediat. \\
+              & Adversarul t\u au trebuie s\u a joace \textbf{de dou\u a ori consecutiv} \\
+              & \^ inainte ca tu s\u a mai joci (adic\u a tu e\c sti s\u arit peste un r\^ and). \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Atacuri:}
+C\^ and e\c sti \textit{atacat} (datore\c sti dou\u a r\^ anduri), adversarul t\u au este s\u arit.
+\textbf{Atacurile se cumuleaz\u a (tip UNO +2):} dac\u a \^ in primul r\^ and for\c tat iei o carte \texttt{A},
+\textbf{ambele} r\^ andurile tale se termin\u a imediat, iar adversarul devine atacat
+(trebuie s\u a joace de dou\u a ori consecutiv). Atacul se \^ intoarce la adversar.
+
+\textbf{Condi\c tia de \^ infr\^ angere:}
+Juc\u atorul care este obligat s\u a ia o carte dar nu mai are nicio carte de luat \textbf{pierde}.
+Aceasta include \^ inceputul r\^ andului (trebuie s\u a iei cel pu\c tin o carte)
+\c si situa\c tia \^ in care ai luat o carte \texttt{E} dar pachetul este deja gol.
+
+Ambii juc\u atori joac\u a optim. Determina\c ti cine c\^ a\c stig\u a.
+
+\subsection*{Date de intrare}
+
+Prima linie con\c tine num\u arul \^ intreg $T$ de teste.
+Urmeaz\u a $T$ teste, fiecare pe dou\u a linii:
+prima linie con\c tine num\u arul \^ intreg $N$,
+iar a doua linie con\c tine $N$ caractere separate prin spa\c tii, reprezent\^ and c\u ar\c tile
+de la v\^ arf la baz\u a. Fiecare carte este \texttt{S}, \texttt{E} sau \texttt{A}.
+
+\subsection*{Date de ie\c sire}
+
+Pentru fiecare test, afi\c sa\c ti \texttt{1} dac\u a Juc\u atorul 1 c\^ a\c stig\u a,
+sau \texttt{2} dac\u a Juc\u atorul 2 c\^ a\c stig\u a, pe c\^ ate o linie separat\u a.
+
+\subsection*{Constr\^ ang\^ eri}
+
+\begin{itemize}
+  \item $1 \leq T \leq 10$
+  \item $1 \leq N \leq 1\,000\,000$
+\end{itemize}
+
+\subsection*{Subtaskuri \c si Punctaj}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Subtask} & \textbf{Constr\^ ang\^ eri suplimentare} & \textbf{Punctaj} \\
+\hline
+1 & Toate c\u ar\c tile sunt \texttt{S} & 10 \\
+2 & $N \leq 20$ & 30 \\
+3 & Nu exist\u a c\u ar\c ti \texttt{S} & 30 \\
+4 & F\u ar\u a restric\c tii suplimentare & 30 \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{Exemple}
+
+\begin{tabular}{|@{}p{0.5\textwidth}@{}|@{}p{0.5\textwidth}@{}|}
+\hline
+\multicolumn{1}{|c|}{\bfseries Input} &
+\multicolumn{1}{c|}{\bfseries Output} \\
+\hline
+\begin{textQuoteCell}
+3
+3
+S A S
+3
+A A S
+1
+E
+\end{textQuoteCell} &
+\begin{textQuoteCell}
+1
+2
+2
+\end{textQuoteCell} \\
+\hline
+\end{tabular}
+\vspace{1em}
+
+\textbf{Explica\c tie Exemplul 1} (\texttt{S A S}):
+
+Juc\u atorul 1 ia primele dou\u a c\u ar\c ti: \texttt{S} (poate continua), \texttt{A} (trebuie s\u a se opreasc\u a).
+Cartea \texttt{A} declan\c seaz\u a un atac: Juc\u atorul 2 trebuie s\u a joace de dou\u a ori,
+iar Juc\u atorul 1 este s\u arit.
+\begin{enumerate}
+  \item \textbf{R\^ andul 1 al J2:} ia \texttt{S}. Pachetul devine gol.
+  \item \textbf{Juc\u atorul 1 este s\u arit} (nu joac\u a).
+  \item \textbf{R\^ andul 2 al J2:} pachetul este gol --- J2 nu poate muta \textbf{\c si pierde}.
+\end{enumerate}
+
+\textbf{Explica\c tie Exemplul 3} (\texttt{E}):
+
+Juc\u atorul 1 ia \texttt{E} --- este obligat s\u a ia \^ inc\u a o carte, dar pachetul este gol.
+Juc\u atorul 1 nu poate lua o carte \c si \textbf{pierde}.
+
+\textbf{Explica\c tie Exemplul 2} (\texttt{A A S}):
+
+Juc\u atorul 1 ia \texttt{A} --- trebuie s\u a se opreasc\u a, J2 este atacat.
+\begin{enumerate}
+  \item \textbf{R\^ andul 1 al J2 (for\c tat):} ia \texttt{A} ---
+        atacul se cumuleaz\u a: \textbf{ambele r\^ anduri ale lui J2 se termin\u a imediat},
+        iar J1 devine atacat. J2 nu mai joac\u a r\^ andul al doilea.
+  \item \textbf{R\^ andul 1 al J1 (for\c tat):} ia \texttt{S} \c si se opre\c ste.
+        R\^ andul for\c tat se termin\u a. Pachetul devine gol.
+  \item \textbf{R\^ andul 2 al J1 (normal):} pachetul este gol --- J1 nu poate lua o carte \textbf{\c si pierde}.
+\end{enumerate}
+
+\end{document}
