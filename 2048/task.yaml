@@ -1,5 +1,5 @@
-name: communication_stdio
-title: Testing task-maker
+name: 2048
+title: 2048
 time_limit: 5
 memory_limit: 64
 infile: input.txt

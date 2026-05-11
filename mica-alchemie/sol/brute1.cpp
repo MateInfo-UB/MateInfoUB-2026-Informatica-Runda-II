@@ -16,12 +16,14 @@ int main()
     vector<vector<string>> pre(T);
     vector<string> post(T);
 
-    for (int i = 0; i < T; i++) {
+    for (int i = 0; i < T; i++)
+    {
         getline(cin, raw[i]);
         stringstream ss(raw[i]);
         string tok;
         vector<string> toks;
-        while (ss >> tok) toks.push_back(tok);
+        while (ss >> tok)
+            toks.push_back(tok);
         post[i] = toks.back();
         for (int j = 0; j + 2 < (int)toks.size(); j += 2)
             pre[i].push_back(toks[j]);
@@ -31,14 +33,22 @@ int main()
     vector<string> sequence;
 
     bool changed = true;
-    while (changed) {
+    while (changed)
+    {
         changed = false;
-        for (int i = 0; i < T; i++) {
-            if (owned.count(post[i])) continue;
+        for (int i = 0; i < T; i++)
+        {
+            if (owned.count(post[i]))
+                continue;
             bool ok = true;
-            for (auto& p : pre[i])
-                if (!owned.count(p)) { ok = false; break; }
-            if (ok) {
+            for (auto &p : pre[i])
+                if (!owned.count(p))
+                {
+                    ok = false;
+                    break;
+                }
+            if (ok)
+            {
                 owned.insert(post[i]);
                 sequence.push_back(raw[i]);
                 changed = true;
@@ -47,6 +57,7 @@ int main()
     }
 
     cout << sequence.size() << '\n';
-    for (auto& s : sequence) cout << s << '\n';
+    for (auto &s : sequence)
+        cout << s << '\n';
     return 0;
 }
