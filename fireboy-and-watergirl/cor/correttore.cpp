@@ -193,7 +193,8 @@ int main(int argc, char **argv)
         Simulator simulator(input_matrix);
 
         int moves;
-        test_out >> moves;
+        if (!(test_out >> moves))
+            throw InvalidMove("Could not read number of moves");
         string b_moves, g_moves;
 
         if (moves < 0 || moves > MAX_INSTRUCTIONS)

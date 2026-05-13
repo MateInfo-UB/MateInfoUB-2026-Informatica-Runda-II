@@ -206,10 +206,12 @@ int main(int argc, char **argv)
                     cerr << "Error: Tried to drop a block when the board already had a block at (4, 4)" << endl;
                     return 0;
                 }
+                board.moves++;
                 board.DropNew();
             }
             else if (operation == "SHOW")
             {
+                board.moves++;
                 // Send back the board state.
                 for (int i = 0; i < 4; i++)
                     for (int j = 0; j < 4; j++)
@@ -224,7 +226,7 @@ int main(int argc, char **argv)
             //     for (int j = 0; j < 4; j++)
             //         cerr << board.board[i][j] << " \n"[j == 3];
 
-            if (board.moves > 20000)
+            if (board.moves > 100000)
             {
                 cout << "0.0" << endl;
                 cerr << "Error: Too many moves" << endl;
@@ -236,11 +238,13 @@ int main(int argc, char **argv)
     {
         cout << "0.0" << endl;
         cerr << "Error: " << e.what() << endl;
+        return 0;
     }
     catch (...)
     {
         cout << "0.0" << endl;
         cerr << "Unknown error" << endl;
+        return 0;
     }
 
     auto [max_value, score] = board.Score();

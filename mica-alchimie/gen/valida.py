@@ -13,6 +13,7 @@ assert len(lines) >= T + 1, f"Expected at least {T+1} lines, got {len(lines)}"
 
 BASE = {"apa", "aer", "pamant", "foc"}
 elements = set(BASE)
+seen_reactions = set()
 
 for i in range(1, T + 1):
     line = lines[i].strip()
@@ -26,6 +27,10 @@ for i in range(1, T + 1):
     assert all(prereqs), f"Line {i}: empty prerequisite in '{line}'"
     for p in prereqs:
         elements.add(p)
+
+    key = (frozenset(prereqs), result)
+    assert key not in seen_reactions, f"Line {i}: duplicate reaction '{line}'"
+    seen_reactions.add(key)
 
     if st == 2:
         assert len(prereqs) == 1, (

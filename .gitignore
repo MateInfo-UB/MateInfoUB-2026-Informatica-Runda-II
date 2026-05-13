@@ -12,3 +12,4 @@ Enunturi/*.log
 Enunturi/*.out
 Enunturi/*.gz
 Enunturi/*.fdb_latexmk
+**/cor/correttore
