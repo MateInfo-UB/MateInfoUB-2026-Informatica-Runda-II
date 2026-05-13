@@ -46,11 +46,13 @@ int main(int argc, char **argv)
     {
         cout << "0.0" << endl;
         cerr << "Error: " << e.what() << endl;
+        return 0;
     }
     catch (...)
     {
         cout << "0.0" << endl;
         cerr << "Unknown error" << endl;
+        return 0;
     }
 
     cout << "1.0" << endl;

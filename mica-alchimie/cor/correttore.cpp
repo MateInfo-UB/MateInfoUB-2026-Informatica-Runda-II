@@ -11,6 +11,7 @@
 #include <regex>
 #include <iostream>
 #include <set>
+#include <sstream>
 
 using namespace std;
 
@@ -94,7 +95,8 @@ public:
 
     string EncodeFromSet(const set<string> &from_set)
     {
-        assert(!from_set.empty());
+        if (from_set.empty())
+            throw InvalidTransition("Empty prerequisite set");
         string from;
         for (auto i : from_set)
             from += i + " + ";
@@ -162,15 +164,21 @@ int main(int argc, char **argv)
         simulator.ReadPossibleTransitions(test_in);
 
         int moves;
-        test_out >> moves;
+        if (!(test_out >> moves))
+            throw InvalidTransition("Could not read number of moves");
+        if (moves < 0 || moves > MAX_INSTRUCTIONS)
+            throw InvalidTransition("Number of moves " + to_string(moves) + " out of range [0, " + to_string(MAX_INSTRUCTIONS) + "]");
         test_out.ignore();
 
         string line;
-        while (moves--)
+        for (int i = 0; i < moves; i++)
         {
             line.clear();
             while (line.empty())
-                getline(test_out, line);
+            {
+                if (!getline(test_out, line))
+                    throw InvalidTransition("Unexpected end of output (expected more moves)");
+            }
 
             simulator.RunPlayerTransition(line);
         }

@@ -4,7 +4,7 @@
 \usepackage{array}
 
 \newcommand{\contestName}{MateInfoUB}
-\newcommand{\contestDates}{TBD 2026}
+\newcommand{\contestDates}{24 Mai 2026}
 \newcommand{\contestPlace}{Facultatea de Matematic\v a-Informatic\v a}
 \newcommand{\contestRound}{Runda Final\v a}
 %\newcommand{\contestRound}{Rund\v a de Test}
@@ -46,6 +46,7 @@ columns=flexible,
 \subsection*{Enunț}
 
 Se dă o matrice de 4×4 inițial goală (toate celulele au valoarea 0).
+Liniile și coloanele sunt indexate de la $1$ la $4$.
 Obiectivul este să obțineți o celulă cu valoarea cât mai mare, scopul final
 fiind valoarea 8192.
 
@@ -91,9 +92,10 @@ Programul dvs. comunică cu evaluatorul prin intermediul intrării și ieșirii 
 \begin{itemize}
  \item Matricea este întotdeauna de dimensiune 4×4.
  \item Valoarea inițială a tuturor celulelor este 0.
- \item Poziția (4, 4) trebuie să fie goală (valoare 0) pentru a putea executa {\bf DROP}.
- \item Numărul maxim de mutări (comenzi {\bf LEFT}, {\bf RIGHT}, {\bf UP}, {\bf DOWN})
-       permise este 20\,000. Comenzile {\bf DROP} și {\bf SHOW} nu sunt contorizate.
+ \item Dacă executați {\bf DROP} când poziția (4, 4) nu este goală, programul vostru
+       este considerat incorect și primiți 0 puncte.
+ \item Numărul total de comenzi ({\bf LEFT}, {\bf RIGHT}, {\bf UP}, {\bf DOWN},
+       {\bf DROP}, {\bf SHOW}) este cel mult 100\,000.
 \end{itemize}
 
 \subsection*{Subtaskuri și Punctaj}

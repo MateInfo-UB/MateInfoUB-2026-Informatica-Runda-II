@@ -2,7 +2,7 @@
 \usepackage{task}
 
 \newcommand{\contestName}{MateInfoUB}
-\newcommand{\contestDates}{TBD 2026}
+\newcommand{\contestDates}{24 Mai 2026}
 \newcommand{\contestPlace}{Facultatea de Matematic\v a-Informatic\v a}
 \newcommand{\contestRound}{Runda Final\v a}
 %\newcommand{\contestRound}{Rund\v a de Test}
@@ -37,7 +37,7 @@ Conform alchimi\c stilor medievali, universul este compus din patru elemente de 
 \textbf{apa}, \textbf{aer}, \textbf{pamant} \c si \textbf{foc}.
 Plec\^ and de la aceste elemente, se pot realiza reac\c tii alchimice pentru a ob\c tine noi substan\c te.
 
-Vi se d\u a o list\u a de $T$ reac\c tii, fiecare de forma:
+Vi se d\u a o list\u a de $R$ reac\c tii, fiecare de forma:
 \begin{center}
 \texttt{elem$_1$ + elem$_2$ + $\ldots$ + elem$_k$ => rezultat}
 \end{center}
@@ -53,24 +53,24 @@ pornind de la cele patru elemente de baz\u a, la ob\c tinerea elementului
 
 \subsection*{Date de intrare}
 
-Prima linie con\c tine num\u arul \^ intreg $T$.
-Urmeaz\u a $T$ linii, fiecare descriind o reac\c tie \^ in formatul de mai sus.
+Prima linie con\c tine num\u arul \^ intreg $R$.
+Urmeaz\u a $R$ linii, fiecare descriind o reac\c tie \^ in formatul de mai sus.
 Niciun element nu apare de dou\u a ori pe partea st\^ ang\u a a aceleia\c si reac\c tii.
 
 \subsection*{Date de ie\c sire}
 
 Pe prima linie, afi\c sa\c ti num\u arul $K$ de reac\c tii din secven\c ta voastr\u a.
-Urmeaz\u a $K$ linii, fiecare con\c tin\^ and o reac\c tie (dintre cele $T$ reac\c tii disponibile),
+Urmeaz\u a $K$ linii, fiecare con\c tin\^ and o reac\c tie (dintre cele $R$ reac\c tii disponibile),
 \^ in ordinea aplic\u arii lor, astfel \^ inc\^ at la momentul aplic\u arii fiec\u arei reac\c tii
 toate elementele din st\^ anga s\u a fie deja disponibile, iar la final
 \textbf{piatra-filozofala} s\u a fie disponibil\u a.
 
-Orice secven\c t\u a valid\u a este acceptat\u a.
+Orice secven\c t\u a valid\u a cu cel mult $R$ reac\c tii este acceptat\u a.
 
 \subsection*{Constr\^ ang\^ eri}
 
 \begin{itemize}
-  \item $1 \leq T \leq 20\,000$
+  \item $1 \leq R \leq 20\,000$
   \item Num\u arul total de elemente distincte este cel mult $N \leq 10\,000$
         (inclusiv cele patru elemente de baz\u a)
   \item Fiecare reac\c tie are cel mult $C \leq 100$ elemente pe partea st\^ ang\u a
@@ -87,7 +87,7 @@ Orice secven\c t\u a valid\u a este acceptat\u a.
 \hline
 \textbf{Subtask} & \textbf{Constr\^ ang\^ eri suplimentare} & \textbf{Punctaj} \\
 \hline
-1 & $T \leq 50$, $N \leq 50$ & 10 \\
+1 & $R \leq 50$, $N \leq 50$ & 10 \\
 2 & Fiecare reac\c tie are exact un element pe partea st\^ ang\u a ($k = 1$) & 30 \\
 3 & F\u ar\u a constr\^ ang\^ eri suplimentare & 60 \\
 \hline
