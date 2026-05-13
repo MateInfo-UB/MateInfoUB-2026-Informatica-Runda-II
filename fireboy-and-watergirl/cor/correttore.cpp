@@ -102,7 +102,7 @@ public:
                 {
                     int nr = stoi(s.substr(1));
                     if (id_to_door.count(nr))
-                        throw InvalidMap("Cannot have two buttons of id " + to_string(nr));
+                        throw InvalidMap("Cannot have two doors of id " + to_string(nr));
                     id_to_door[nr] = {i, j};
                     is_door[i][j] = 1;
                 }
@@ -110,7 +110,7 @@ public:
                 {
                     int nr = stoi(s.substr(1));
                     if (id_to_button.count(nr))
-                        throw InvalidMap("Cannot have two doors of id " + to_string(nr));
+                        throw InvalidMap("Cannot have two buttons of id " + to_string(nr));
                     id_to_button[nr] = {i, j};
                     is_button[i][j] = 1;
                 }
@@ -195,6 +195,9 @@ int main(int argc, char **argv)
         int moves;
         test_out >> moves;
         string b_moves, g_moves;
+
+        if (moves < 0 || moves > MAX_INSTRUCTIONS)
+            throw InvalidMove("Number of moves " + to_string(moves) + " out of range [0, " + to_string(MAX_INSTRUCTIONS) + "]");
 
         if (moves > 0)
             test_out >> b_moves >> g_moves;
