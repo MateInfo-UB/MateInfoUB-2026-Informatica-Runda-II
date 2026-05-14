@@ -1,34 +1,40 @@
 # Mica Alchimie - Test cases
 # Generator: generatore.py <seed> <n_main> <max_pre> <n_dead> <n_alt> <n_extra> <structure>
+# T = n_main*(1+n_extra) + 1 + n_alt + n_dead   (<=20000)
+# N = n_main + n_dead + 5                         (<=10000)
 
-# Subtask 1 (10pts): T <= 50, N <= 50
+# Subtask 1 (10pts): R <= 50
 #ST: 10
 #STNAME: small
-1   6  2  0  0  0  random
-2   8  3  3  1  0  random
-3  12  1  2  1  0  chain
-4  18  2  5  2  0  random
+1  40 3  2 1 0 random
+2  42 3  1 1 0 chain
 
-# Subtask 2 (30pts): single-source (each production has exactly one ingredient)
+# Subtask 2 (30pts): k=1 only (max_pre=1)
+# Tests 3-5: strict chain (n_extra=0, T~9992) -> TLE for sol_st1 O(n^2)
+# Tests 6-8: large (n_extra=1, T~18000-19000) -> sol_st1 TLE, sol_st2 passes
 #ST: 30
 #STNAME: single-source
-5    50  1   5  1  0  random
-6   200  1  20  2  1  random
-7   500  1  50  3  0  random
-8  1500  1 100  5  0  random
-9  8000  1 200  3  0  chain
-10 8500  1 250  3  0  chain
-11 9000  1 300  5  0  chain
-12 9200  1 350  5  0  chain
+3  9990 1  0 1 0 chain
+4  9985 1  0 1 0 chain
+5  9980 1  0 1 0 chain
+6  9000 1  0 1 1 chain
+7  9200 1  0 1 1 random
+8  9400 1  0 1 1 chain
 
-# Subtask 3 (60pts): no additional restrictions
+# Subtask 3 (60pts): no additional restrictions (k>=2 allowed)
+# Tests 9-12: strict k=2 sliding-window chain (n_extra=0, T~9986) -> TLE sol_st1, WA sol_st2
+# Tests 13-20: large k>=2 tests -> WA sol_st2
 #ST: 60
 #STNAME: full
-13   50  5   5  2  1  random
-14  200 10  20  3  0  random
-15  500 15  50  3  1  random
-16 1500 20 100  5  0  random
-17 8000  5 200  3  0  chain
-18 8500  8 250  5  0  chain
-19 9000 10 300  5  1  chain
-20 9200 15 350  5  0  chain
+9  9984 2  0 1 0 chain
+10 9980 2  0 1 0 chain
+11 9975 2  0 1 0 chain
+12 9970 2  0 1 0 chain
+13 9940 2  0 1 1 chain
+14 9930 2  0 1 1 random
+15 9920 2  0 1 1 chain
+16 6600 3  0 1 2 random
+17 6580 3  0 1 2 chain
+18 4960 4  0 1 3 random
+19 4950 4  0 1 3 chain
+20 3970 5  0 1 4 random

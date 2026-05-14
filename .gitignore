@@ -2,6 +2,8 @@
 **/bin/
 **/input/
 **/output/
+**/input-fixed/
+**/output-fixed/
 **/manager
 **/sol/*
 !**/sol/*.cpp
@@ -13,3 +15,4 @@ Enunturi/*.out
 Enunturi/*.gz
 Enunturi/*.fdb_latexmk
 **/cor/correttore
+**/cor/checker
