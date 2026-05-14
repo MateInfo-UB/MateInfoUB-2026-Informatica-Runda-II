@@ -3,26 +3,26 @@
 1 4 4
 2 5 5
 3 6 5
-4 5 6
-5 6 6
+4 6 6
 
 #ST: 30
 #STNAME: doors-only
-6 10 10 doors 0.15
-7 12 12 doors 0.80
-8 14 14 doors 0.10
-9 16 14 doors 0.85
-10 14 16 doors 0.12
-11 18 16 doors 0.80
-12 16 18 doors 0.10
-13 20 20 doors 0.85
+5 10 10 doors 0.15
+6 14 14 doors 0.80
+7 16 14 doors 0.10
+8 18 16 doors 0.85
+9 20 20 doors 0.10
+10 20 20 doors 0.85
 
 #ST: 50
 #STNAME: full
-14 20 20 fire_barrier_door
-15 20 20 water_barrier_door
-16 20 20 fire_barrier_door
-17 20 20 water_barrier_door
-18 20 20 doors,fire,water 0.10
-19 20 20 doors,fire,water 0.85
-20 20 20 doors,fire,water 0.12
+11 20 20 fire_barrier_door
+12 20 20 water_barrier_door
+13 20 20 fire_barrier_door
+14 20 20 water_barrier_door
+15 20 20 doors,fire,water 0.10
+16 20 20 doors,fire,water 0.85
+17 20 20 doors,fire,water 0.12
+18 20 20 doors,fire,water 0.80
+19 20 20 doors,fire,water 0.15
+20 20 20 doors,fire,water 0.75

@@ -90,7 +90,7 @@ for i, elem in enumerate(main_elements):
     add_transition(prereqs, elem)
 
     for _ in range(N_EXTRA):
-        prereqs2 = make_prereqs(available, MAX_PRE, must_include=must)
+        prereqs2 = make_prereqs(available, MAX_PRE)
         add_transition(prereqs2, elem)
 
     available.append(elem)
