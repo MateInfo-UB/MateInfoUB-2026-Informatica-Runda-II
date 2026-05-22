@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 
-print(
-    """DROP
+print("""DROP
 UP
 DROP
 UP
@@ -84,6 +83,4 @@ UP
 LEFT
 LEFT
 LEFT
-STOP
-"""
-)
+""")

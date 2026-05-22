@@ -69,6 +69,5 @@ int main()
         }
     }
 
-    cout << "STOP" << endl;
     return 0;
 }
