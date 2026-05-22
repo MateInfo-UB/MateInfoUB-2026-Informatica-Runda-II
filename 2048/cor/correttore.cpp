@@ -171,26 +171,22 @@ int main(int argc, char **argv)
 {
     signal(SIGPIPE, SIG_IGN);
 
-    ifstream sample_in("input.txt");
-    ofstream fifo_out(argv[2]);
-    ifstream fifo_in(argv[1]);
+    ifstream test_in(argv[1]);
+    ofstream test_ok(argv[2]);
+    ifstream test_out(argv[3]);
 
     int testcase;
-    sample_in >> testcase;
+    test_in >> testcase;
 
     Board board(testcase);
 
     try
     {
-        while (true)
+        // Read the operation.
+        string operation;
+        while (test_out >> operation)
         {
-            // Read the operation.
-            string operation;
-            fifo_in >> operation;
-
-            if (operation == "STOP")
-                break;
-            else if (operation == "LEFT")
+            if (operation == "LEFT")
                 board.PushLeft();
             else if (operation == "RIGHT")
                 board.PushRight();
@@ -209,17 +205,8 @@ int main(int argc, char **argv)
                 board.moves++;
                 board.DropNew();
             }
-            else if (operation == "SHOW")
-            {
-                board.moves++;
-                // Send back the board state.
-                for (int i = 0; i < 4; i++)
-                    for (int j = 0; j < 4; j++)
-                        fifo_out << board.board[i][j] << " \n"[j == 3];
-                fifo_out.flush();
-            }
             else
-                throw runtime_error("Unknown operation: " + operation);
+                throw runtime_error("Unknown operation: \'" + operation + "\'");
 
             // cerr << "Board state after " << board.moves << " moves:" << endl;
             // for (int i = 0; i < 4; i++)
