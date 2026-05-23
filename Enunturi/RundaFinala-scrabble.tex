@@ -1,0 +1,167 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{task}
+
+\newcommand{\contestName}{MateInfoUB}
+\newcommand{\contestDates}{24 Mai 2026}
+\newcommand{\contestPlace}{Facultatea de Matematic\v a-Informatic\v a}
+\newcommand{\contestRound}{Runda Final\v a}
+%\newcommand{\contestRound}{Rund\v a de Test}
+\newcommand{\statementLanguage}{Rom\^ an\v a (Oficial)}
+\newcommand{\taskShortName}{Scrabble}
+
+\definecolor{Brown}{cmyk}{0,0.81,1,0.60}
+\definecolor{OliveGreen}{cmyk}{0.64,0,0.95,0.40}
+\definecolor{CadetBlue}{cmyk}{0.62,0.57,0.23,0}
+\definecolor{lightlightgray}{gray}{0.9}
+
+\lstset{
+basicstyle=\ttfamily,
+keywordstyle=\bfseries,
+commentstyle=\color{gray},
+columns=flexible,
+}
+
+\setlength{\parskip}{0pt}
+
+\begin{document}
+\input{header.tex}
+
+\section*{Scrabble}
+\begin{center}
+    %{\LARGE \textbf{Problema Alchimie}}\\[1em]
+
+    \includegraphics[
+        width=0.92\textwidth,
+        max height=0.30\textheight,
+        keepaspectratio
+    ]{scrabble2.png}
+\end{center}
+\subsection*{Enun\c t}
+
+Matei joac\u a o variant\u a special\u a de Scrabble. El are \^ in inventar un \c sir de
+$N$ litere mici ale alfabetului englez, a\c sezate \^ intr-o ordine fix\u a.
+
+La o mutare, Matei poate alege o subsecven\c t\u a din inventar, adic\u a literele aflate
+\^ intre dou\u a pozi\c tii alese $i$ \c si $j$, cu $1 \leq i \leq j \leq N$.
+Scorul ob\c tinut depinde de c\^ at de dezechilibrate sunt frecven\c tele literelor
+din subsecven\c ta aleas\u a.
+
+Se consider\u a un \c sir $S$ de lungime $N$, format doar din litere mici ale alfabetului englez.
+
+Pentru o subsecven\c t\u a nevid\u a $T$, definim $fr[x]$ ca fiind num\u arul de apari\c tii
+ale literei $x$ \^ in $T$.
+
+Not\u am cu $D(T)$ mul\c timea literelor distincte care apar \^ in $T$.
+
+Dac\u a $T$ con\c tine o singur\u a liter\u a distinct\u a, atunci definim:
+
+\[
+dif(T) = 0.
+\]
+
+Altfel, definim:
+
+\[
+dif(T) =
+\max_{x \in D(T)} fr[x] -
+\min_{y \in D(T)} fr[y].
+\]
+
+Cu alte cuvinte, $dif(T)$ este diferen\c ta dintre frecven\c ta celei mai dese litere
+din $T$ \c si frecven\c ta celei mai rare litere care apare \^ in $T$.
+Literele care nu apar \^ in $T$ nu sunt luate \^ in considerare.
+
+De exemplu, pentru $T = \texttt{abbccc}$, avem:
+
+\[
+fr[\texttt{a}] = 1,\quad fr[\texttt{b}] = 2,\quad fr[\texttt{c}] = 3.
+\]
+
+Astfel,
+
+\[
+dif(T) = 3 - 1 = 2.
+\]
+
+Pentru $T = \texttt{aaaa}$, exist\u a o singur\u a liter\u a distinct\u a, deci:
+
+\[
+dif(T) = 0.
+\]
+
+Pentru fiecare pereche de pozi\c tii $i$ \c si $j$, cu $1 \leq i \leq j \leq N$,
+not\u am cu $S[i \ldots j]$ subsecven\c ta lui $S$ care \^ incepe la pozi\c tia $i$
+\c si se termin\u a la pozi\c tia $j$.
+
+Cerin\c ta este s\u a determina\c ti scorul maxim pe care \^ il poate ob\c tine Matei
+aleg\^ and o subsecven\c t\u a a \c sirului, adic\u a valoarea:
+
+\[
+\max_{1 \leq i \leq j \leq N} dif(S[i \ldots j]).
+\]
+
+\subsection*{Date de intrare}
+
+Prima linie con\c tine num\u arul \^ intreg $N$, lungimea \c sirului.
+
+A doua linie con\c tine \c sirul $S$, format din $N$ litere mici ale alfabetului englez.
+
+\subsection*{Date de ie\c sire}
+
+Afi\c sa\c ti un singur num\u ar \^ intreg, reprezent\^ and scorul maxim care poate fi
+ob\c tinut aleg\^ and o subsecven\c t\u a nevid\u a a \c sirului $S$.
+
+\subsection*{Constr\^ angeri}
+
+\begin{itemize}
+  \item $1 \leq N \leq 10^5$
+  \item \c Sirul $S$ con\c tine doar litere mici ale alfabetului englez, adic\u a litere de la
+  \texttt{a} la \texttt{z}
+  \item Alfabetul are $26$ de litere
+\end{itemize}
+
+\subsection*{Subtaskuri \c si Punctaje}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Subtask} & \textbf{Constr\^ angeri suplimentare} & \textbf{Punctaj} \\
+\hline
+1 & $N \leq 500$ & 20 \\
+2 & $N \leq 5000$ & 25 \\
+3 & $N \leq 10^5$; \c sirul con\c tine exact dou\u a litere distincte & 25 \\
+4 & F\u ar\u a constr\^ angeri suplimentare & 30 \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{Exemplu}
+
+\begin{tabular}{|@{}p{0.5\textwidth}@{}|@{}p{0.5\textwidth}@{}|}
+\hline
+\multicolumn{1}{|c|}{\bfseries Input Standard (\textit{cin})} &
+\multicolumn{1}{c|}{\bfseries Output Standard (\textit{cout})} \\
+\hline
+\begin{textQuoteCell}
+7
+abbbbca
+\end{textQuoteCell} &
+\begin{textQuoteCell}
+3
+\end{textQuoteCell} \\
+\hline
+\end{tabular}
+
+\vspace{1em}
+
+\textbf{Explica\c tie:}
+
+Matei poate alege subsecven\c ta \texttt{abbbb}. \^ In aceasta avem:
+
+\[
+fr[\texttt{a}] = 1,\quad fr[\texttt{b}] = 4.
+\]
+
+Prin urmare, $dif(\texttt{abbbb}) = 4 - 1 = 3.$ Acesta este scorul maxim care poate fi ob\c tinut.
+
+\end{document}
