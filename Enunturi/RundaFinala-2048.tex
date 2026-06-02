@@ -17,23 +17,10 @@
 \definecolor{lightlightgray}{gray}{0.9}
 
 \lstset{
-% language=C++,                             % Code langugage
-basicstyle=\ttfamily,                   % Code font, Examples: \footnotesize, \ttfamily
-keywordstyle=\bfseries,        % Keywords font ('*' = uppercase)
-commentstyle=\color{gray},              % Comments font
+basicstyle=\ttfamily,
+keywordstyle=\bfseries,
+commentstyle=\color{gray},
 columns=flexible,
-% numbers=left,                           % Line nums position
-% numberstyle=\tiny,                      % Line-numbers fonts
-% stepnumber=1,                           % Step between two line-numbers
-% numbersep=5pt,                          % How far are line-numbers from code
-% backgroundcolor=\color{lightlightgray}, % Choose background color
-% frame=none,                             % A frame around the code
-% tabsize=2,                              % Default tab size
-% captionpos=b,                           % Caption-position = bottom
-% breaklines=true,                        % Automatic line breaking?
-% breakatwhitespace=false,                % Automatic breaks only at whitespace?
-% showspaces=false,                       % Dont make spaces visible
-% showtabs=true,                         % Dont make tabls visible
 }
 
 \setlength{\parskip}{0pt}
@@ -43,69 +30,162 @@ columns=flexible,
 
 \section*{2048}
 
-\subsection*{Enunț}
+\begin{center}
+    \includegraphics[
+        width=0.92\textwidth,
+        max height=0.30\textheight,
+        keepaspectratio
+    ]{2048.png}
+\end{center}
 
-Se dă o matrice de 4×4 inițial goală (toate celulele au valoarea 0).
-Liniile și coloanele sunt indexate de la $1$ la $4$.
-Obiectivul este să obțineți o celulă cu valoarea cât mai mare, scopul final
-fiind valoarea 8192.
+\subsection*{Enun\c t}
 
-Puteți executa următoarele acțiuni:
+Se d\u a o matrice de dimensiune $4 \times 4$, \^in care toate celulele au ini\c tial valoarea $0$.
+Liniile \c si coloanele sunt indexate de la $1$ la $4$.
 
-\begin{itemize}
- \item {\bf DROP}: Cereți să apară un bloc nou de valoare 1 la poziția (4, 4).
-       Aceasta este singura poziție unde puteți adăuga blocuri noi.
- \item {\bf LEFT}, {\bf RIGHT}, {\bf UP}, {\bf DOWN}: Mutați toată matricea în
-       direcția specificată. Când mutați:
- \begin{itemize}
-  \item Toate blocurile se deplasează cât mai mult posibil în direcția aleasă.
-  \item Dacă două blocuri cu aceeași valoare se ciocnesc, ele se unesc într-unul
-        singur cu valoarea egală cu suma celor două.
-  \item {\bf Important}: Un bloc se poate uni {\bf maxim o dată} la fiecare mutare.
-  \item Dacă există un număr impar de blocuri de aceeași valoare consecutive
-        într-o linie/coloană, ultimul bloc nu se va uni.
- \end{itemize}
- \item {\bf SHOW}: Cereți evaluatorului să trimită starea curentă a matricei.
-       Ca răspuns, veți citi 4 linii, fiecare conținând 4 numere întregi
-       separate prin spații (valorile celulelor, rând cu rând).
- \item {\bf STOP}: Încheiați execuția programului.
-\end{itemize}
+O celul\u a cu valoarea $0$ este considerat\u a goal\u a.
+O celul\u a cu valoare nenul\u a con\c tine un \textbf{bloc}, iar valoarea celulei este
+valoarea blocului respectiv.
 
-\subsection*{Interacțiune}
+Ini\c tial nu exist\u a niciun bloc \^ in matrice.
 
-Programul dvs. comunică cu evaluatorul prin intermediul intrării și ieșirii standard:
+Trebuie s\u a afi\c sa\c ti o list\u a de comenzi care vor fi executate, \^ in ordine,
+asupra matricei. Scopul este s\u a ob\c tine\c ti o celul\u a cu valoare c\^ at mai mare.
+
+Exist\u a dou\u a tipuri de comenzi:
 
 \begin{itemize}
- \item Afișați {\bf "DROP"} pentru a cere un bloc nou de valoare 1 la poziția (4, 4).
- \item Afișați {\bf "LEFT"}, {\bf "RIGHT"}, {\bf "UP"} sau {\bf "DOWN"} pentru a muta
-       matricea în direcția specificată.
- \item Afișați {\bf "SHOW"} pentru a cere starea curentă a matricei; evaluatorul
-       va răspunde cu 4 linii de câte 4 numere întregi (valorile celulelor, rând cu rând).
- \item Afișați {\bf "STOP"} pentru a încheia execuția programului.
- \item Nu uitați să folosiți {\bf \texttt{cout.flush()}} (în C++) sau
-       {\bf \texttt{fflush(stdout)}} (în C) după fiecare afișare.
-       În Python, folosiți {\bf \texttt{flush=True}} în funcția {\bf print}.
+  \item \texttt{DROP}: adaug\u a un bloc nou de valoare $1$ \^ in celula $(4, 4)$.
+  Aceast\u a comand\u a este valid\u a doar dac\u a celula $(4, 4)$ este goal\u a, adic\u a are
+  valoarea $0$.
+
+  \item \texttt{LEFT}, \texttt{RIGHT}, \texttt{UP}, \texttt{DOWN}: deplaseaz\u a toate
+  blocurile din matrice \^ in direc\c tia indicat\u a.
 \end{itemize}
 
-\subsection*{Constrângeri}
+Comenzile sunt simulate de evaluator \^ in ordinea \^ in care sunt afi\c sate.
+Dup\u a executarea tuturor comenzilor, punctajul este determinat de valoarea maxim\u a
+aflat\u a \^ in matrice.
+
+\subsection*{Regula de deplasare}
+
+La o comand\u a de tip \texttt{LEFT}, \texttt{RIGHT}, \texttt{UP} sau \texttt{DOWN},
+toate blocurile se deplaseaz\u a simultan c\^ at mai mult posibil \^ in direc\c tia aleas\u a.
+
+Pentru fiecare linie sau coloan\u a afectat\u a de direc\c tia mut\u arii, se iau valorile
+nenule \^ in ordinea deplas\u arii:
 
 \begin{itemize}
- \item Matricea este întotdeauna de dimensiune 4×4.
- \item Valoarea inițială a tuturor celulelor este 0.
- \item Dacă executați {\bf DROP} când poziția (4, 4) nu este goală, programul vostru
-       este considerat incorect și primiți 0 puncte.
- \item Numărul total de comenzi ({\bf LEFT}, {\bf RIGHT}, {\bf UP}, {\bf DOWN},
-       {\bf DROP}, {\bf SHOW}) este cel mult 100\,000.
+  \item pentru \texttt{LEFT}, fiecare linie se cite\c ste de la st\^ anga la dreapta;
+  \item pentru \texttt{RIGHT}, fiecare linie se cite\c ste de la dreapta la st\^anga;
+  \item pentru \texttt{UP}, fiecare coloan\u a se cite\c ste de sus \^ in jos;
+  \item pentru \texttt{DOWN}, fiecare coloan\u a se cite\c ste de jos \^ in sus.
 \end{itemize}
 
-\subsection*{Subtaskuri și Punctaj}
+Celulele goale, adic\u a valorile $0$, sunt ignorate ini\c tial.
+Apoi lista ob\c tinut\u a este parcurs\u a \^ in ordinea deplas\u arii.
 
-Scorul este calculat în funcție de valoarea maximă obținută în matrice:
+Dac\u a dou\u a valori consecutive sunt egale, ele se unesc \^ intr-un singur bloc,
+cu valoarea egal\u a cu suma lor. Cele dou\u a blocuri dispar, iar \^ in locul lor apare
+un singur bloc.
+
+Un bloc ob\c tinut printr-o unire nu se mai poate uni \^ inc\u a o dat\u a \^ in aceea\c si
+mutare.
+
+Dup\u a efectuarea tuturor unirilor pentru linia sau coloana respectiv\u a, blocurile
+r\u amase sunt a\c sezate c\^ at mai aproape de marginea spre care se face deplasarea,
+iar restul celulelor devin $0$.
+
+\subsection*{Exemple de deplasare}
+
+Pentru comanda \texttt{LEFT}, o linie se transform\u a astfel:
+
+\[
+[1, 0, 1, 1] \rightarrow [2, 1, 0, 0].
+\]
+
+Primele dou\u a blocuri de valoare $1$ se unesc \^ intr-un bloc de valoare $2$,
+iar al treilea bloc de valoare $1$ r\u am\^ ane separat.
+
+De asemenea,
+
+\[
+[1, 1, 1, 1] \rightarrow [2, 2, 0, 0].
+\]
+
+Nu se ob\c tine $[4, 0, 0, 0]$, deoarece un bloc nou format prin unire nu se mai poate
+uni \^ in aceea\c si mutare.
+
+Un alt exemplu este:
+
+\[
+[2, 2, 4, 4] \rightarrow [4, 8, 0, 0].
+\]
+
+Pentru comanda \texttt{RIGHT}, linia
+
+\[
+[2, 2, 2, 0]
+\]
+
+devine
+
+\[
+[0, 0, 2, 4].
+\]
+
+Se observ\u a c\u a unirile se fac \^ in direc\c tia deplas\u arii.
+
+\subsection*{Date de intrare}
+
+Nu exist\u a date de intrare.
+
+Matricea ini\c tial\u a este \^ intotdeauna:
+
+\[
+\begin{matrix}
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0
+\end{matrix}
+\]
+
+\subsection*{Date de ie\c sire}
+
+Pe prima linie afi\c sa\c ti un num\u ar \^ intreg $K$, reprezent\^ and num\u arul de comenzi.
+
+Pe urm\u atoarele $K$ linii afi\c sa\c ti c\^ ate o comand\u a.
+Fiecare comand\u a trebuie s\u a fie una dintre:
+
+\[
+\texttt{DROP},\quad \texttt{LEFT},\quad \texttt{RIGHT},\quad \texttt{UP},\quad \texttt{DOWN}.
+\]
+
+Evaluatorul va executa comenzile \^ in ordinea afi\c sat\u a.
+
+\subsection*{Constr\^ angeri}
+
+\begin{itemize}
+  \item Matricea este \^ intotdeauna de dimensiune $4 \times 4$.
+  \item Valoarea ini\c tial\u a a tuturor celulelor este $0$.
+  \item $0 \leq K \leq 100\,000$.
+  \item Comanda \texttt{DROP} este valid\u a doar dac\u a celula $(4, 4)$ are valoarea $0$
+  \^ inainte de executarea comenzii.
+  \item Dac\u a se execut\u a \texttt{DROP} atunci c\^ and celula $(4, 4)$ nu este goal\u a,
+  solu\c tia este considerat\u a invalid\u a.
+  \item Comenzile de deplasare sunt permise chiar dac\u a nu schimb\u a matricea.
+\end{itemize}
+
+\subsection*{Subtaskuri \c si Punctaje}
+
+Scorul este calculat \^ in func\c tie de valoarea maxim\u a ob\c tinut\u a \^ in matrice
+dup\u a executarea tuturor comenzilor.
 
 \begin{center}
 \begin{tabular}{|c|c|}
 \hline
-\textbf{Valoare maximă} & \textbf{Punctaj} \\
+\textbf{Valoare maxim\u a ob\c tinut\u a} & \textbf{Punctaj} \\
 \hline
 $\geq 8192$ & 100 \\
 4096 & 90 \\
@@ -117,16 +197,14 @@ $\geq 8192$ & 100 \\
 64   & 30 \\
 32   & 20 \\
 16   & 10 \\
-$\leq 8$    & 0  \\
+$\leq 8$ & 0 \\
 \hline
 \end{tabular}
 \end{center}
 
-\subsection*{Exemplu de Interacțiune}
+De exemplu, dac\u a valoarea maxim\u a ob\c tinut\u a este $512$, se acord\u a $60$ de puncte.
 
-Tiparul de bază: se adaugă 4 blocuri de valoare 1 pe coloana din dreapta
-prin comenzi {\bf DROP} urmate de {\bf UP}, se obțin două blocuri de 2 care
-se contopesc într-un 4, iar acesta se mută spre stânga cu {\bf LEFT}.
+\subsection*{Exemplu}
 
 \begin{tabular}{|@{}p{0.5\textwidth}@{}|@{}p{0.5\textwidth}@{}|}
 \hline
@@ -134,38 +212,10 @@ se contopesc într-un 4, iar acesta se mută spre stânga cu {\bf LEFT}.
 \multicolumn{1}{c|}{\bfseries Output Standard (\textit{cout})} \\
 \hline
 \begin{textQuoteCell}
-
-0 0 0 0
-0 0 0 0
-0 0 0 0
-0 0 0 0
-
-
-
-
-
-
-
-
-
-0 0 0 2
-0 0 0 2
-0 0 0 0
-0 0 0 0
-
-
-
-4 0 0 0
-0 0 0 0
-0 0 0 0
-0 0 0 0
+Nu exista date de intrare.
 \end{textQuoteCell} &
 \begin{textQuoteCell}
-SHOW
-
-
-
-
+10
 DROP
 UP
 DROP
@@ -174,24 +224,31 @@ DROP
 UP
 DROP
 UP
-SHOW
-
-
-
-
 UP
 LEFT
-SHOW
-
-
-
-
-STOP
 \end{textQuoteCell} \\
 \hline
 \end{tabular}
-\vspace{0.5em}
 
 \vspace{1em}
+
+\textbf{Explica\c tie:}
+
+Ini\c tial, matricea este goal\u a.
+
+Dup\u a prima comand\u a \texttt{DROP}, apare un bloc de valoare $1$ \^ in celula $(4,4)$.
+
+Comanda \texttt{UP} mut\u a acest bloc \^ in partea de sus a coloanei $4$.
+
+Repet\^ and comenzile \texttt{DROP} \c si \texttt{UP}, se pot ob\c tine mai multe blocuri
+pe coloana din dreapta. Blocurile egale care ajung vecine \^ in direc\c tia deplas\u arii
+se unesc.
+
+Dup\u a primele $8$ comenzi din exemplu, pe coloana a patra se ob\c tine un bloc de
+valoare $2$ \c si apoi \^ inc\u a un bloc de valoare $2$.
+Comanda \texttt{UP} le une\c ste \^ intr-un bloc de valoare $4$.
+Apoi comanda \texttt{LEFT} mut\u a acest bloc spre st\^ anga.
+
+Valoarea maxim\u a ob\c tinut\u a \^ in acest exemplu este $4$.
 
 \end{document}

@@ -9,20 +9,17 @@
 \newcommand{\statementLanguage}{Rom\^ an\v a (Oficial)}
 \newcommand{\taskShortName}{Fireboy \& Watergirl}
 
-
 \definecolor{Brown}{cmyk}{0,0.81,1,0.60}
 \definecolor{OliveGreen}{cmyk}{0.64,0,0.95,0.40}
 \definecolor{CadetBlue}{cmyk}{0.62,0.57,0.23,0}
 \definecolor{lightlightgray}{gray}{0.9}
 
 \lstset{
-% language=C++,                             % Code langugage
-basicstyle=\ttfamily,                   % Code font, Examples: \footnotesize, \ttfamily
-keywordstyle=\bfseries,        % Keywords font ('*' = uppercase)
-commentstyle=\color{gray},              % Comments font
+basicstyle=\ttfamily,
+keywordstyle=\bfseries,
+commentstyle=\color{gray},
 columns=flexible,
 }
-
 
 \setlength{\parskip}{0pt}
 
@@ -31,11 +28,25 @@ columns=flexible,
 
 \section*{Fireboy \& Watergirl}
 
+\begin{center}
+    %{\LARGE \textbf{Problema Alchimie}}\\[1em]
+
+    \includegraphics[
+        width=0.92\textwidth,
+        max height=0.30\textheight,
+        keepaspectratio
+    ]{fireboy-watergirl.png}
+\end{center}
+
 \subsection*{Enun\c t}
 
 Fireboy \c si Watergirl se afl\u a \^ intr-un labirint reprezentat ca o matrice cu $N$ linii \c si $M$ coloane.
-Cei doi se mi\c sc\u a \textbf{simultan}, c\^ ate un pas pe r\^ and, \^ in una din cele patru direc\c tii
-cardinale (sus, jos, st\^ anga, dreapta) sau pot r\u am\^ ane pe loc.
+
+Cei doi se mi\c sc\u a \textbf{simultan}, c\^ ate un pas pe r\^ and.
+La fiecare pas, Fireboy \c si Watergirl aleg \textbf{independent} c\^ ate una dintre cele
+cinci ac\c tiuni posibile: sus, jos, st\^ anga, dreapta sau stai pe loc.
+Dup\u a alegerea ac\c tiunilor, ambele mi\c sc\u ari se aplic\u a \^ in acela\c si timp.
+
 Scopul lor este ca Fireboy s\u a se afle la ie\c sirea sa, iar Watergirl la ie\c sirea ei,
 \textbf{\^ in acela\c si moment}.
 
@@ -47,33 +58,46 @@ Fiecare celul\u a a matricei este de unul dintre urm\u atoarele tipuri:
 \textbf{Valoare} & \textbf{Semnifica\c tie} \\
 \hline
 \texttt{.}    & Celul\u a liber\u a \\
-\texttt{\#}   & Perete (de netrecut de ambii juc\u atori) \\
+\texttt{\#}   & Perete, de netrecut de ambii juc\u atori \\
 \texttt{B}    & Pozi\c tia ini\c tial\u a a lui Fireboy \\
 \texttt{G}    & Pozi\c tia ini\c tial\u a a lui Watergirl \\
 \texttt{IB}   & Ie\c sirea lui Fireboy \\
 \texttt{IG}   & Ie\c sirea lui Watergirl \\
 \texttt{F}    & Foc --- Watergirl nu poate intra \^ in aceast\u a celul\u a \\
 \texttt{A}    & Ap\u a --- Fireboy nu poate intra \^ in aceast\u a celul\u a \\
-\texttt{U}\textit{k} & U\c s\u a cu num\u arul $k$ (blocat\u a dac\u a butonul corespunz\u ator nu este ap\u asat) \\
-\texttt{B}\textit{k} & Buton cu num\u arul $k$ (deschide u\c sa \texttt{U}\textit{k}) \\
+\texttt{U}\textit{k} & U\c s\u a cu num\u arul $k$ \\
+\texttt{B}\textit{k} & Buton cu num\u arul $k$, corespunz\u ator u\c sii \texttt{U}\textit{k} \\
 \hline
 \end{tabular}
 \end{center}
 
+O mi\c scare este valid\u a doar dac\u a pozi\c tia final\u a a juc\u atorului se afl\u a \^ in interiorul
+matricei \c si nu este o celul\u a interzis\u a pentru acel juc\u ator.
+Astfel, niciun juc\u ator nu poate intra \^ intr-un perete, Fireboy nu poate intra \^ in ap\u a,
+iar Watergirl nu poate intra \^ in foc.
+
 \vspace{0.5em}
 \textbf{Mecanismul u\c silor:}
-Un juc\u ator poate intra pe celula u\c sii \texttt{U}\textit{k} \^ intr-un pas
-\textbf{numai dac\u a}, la sf\^ ar\c situl acelui pas, cel\u alalt juc\u ator se afl\u a pe celula
-butonului \texttt{B}\textit{k}.
-Cel\u alalt juc\u ator poate fie s\u a se mute pe buton chiar \^ in acel pas,
-fie s\u a fi ajuns deja acolo anterior \c si s\u a r\u am\^ an\u a pe loc (folosind \texttt{.}).
+Un juc\u ator poate ajunge pe celula u\c sii \texttt{U}\textit{k} la sf\^ ar\c situl unui pas
+\textbf{numai dac\u a}, dup\u a aplicarea simultan\u a a celor dou\u a mi\c sc\u ari din acel pas,
+cel\u alalt juc\u ator se afl\u a pe celula butonului corespunz\u ator
+\texttt{B}\textit{k}.
+
+Cu alte cuvinte, pentru ca un juc\u ator s\u a fie pe \texttt{U}\textit{k} la un anumit moment
+de timp, cel\u alalt juc\u ator trebuie s\u a fie pe \texttt{B}\textit{k} \^ in acela\c si moment
+de timp. Cel\u alalt juc\u ator poate fie s\u a ajung\u a pe buton chiar \^ in acel pas,
+fie s\u a fi fost deja acolo \c si s\u a aleag\u a ac\c tiunea s\u a stea pe loc.
+
+Butonul nu r\u am\^ ane activ dup\u a ce juc\u atorul pleac\u a de pe el. U\c sa \texttt{U}\textit{k}
+poate fi folosit\u a doar \^ in momentele \^ in care cel\u alalt juc\u ator se afl\u a pe
+\texttt{B}\textit{k}.
 
 \textbf{Condi\c tia de victorie:}
 Jocul se termin\u a cu succes c\^ and, la sf\^ ar\c situl aceluia\c si pas,
 Fireboy se afl\u a pe \texttt{IB} \c si Watergirl se afl\u a pe \texttt{IG}.
 Nu este necesar ca cei doi s\u a ajung\u a la ie\c siri simultan ---
-unul poate s\u a ajung\u a mai devreme \c si s\u a a\c stepte acolo (folosind \texttt{.})
-p\^ an\u a c\^ and cel\u alalt \^ \i l ajunge din urm\u a.
+unul poate s\u a ajung\u a mai devreme \c si s\u a a\c stepte acolo, aleg\^ and ac\c tiunea
+s\u a stea pe loc, p\^ an\u a c\^ and cel\u alalt \^ il ajunge din urm\u a.
 
 Cei doi juc\u atori pot ocupa aceea\c si celul\u a f\u ar\u a restric\c tii.
 
@@ -91,12 +115,18 @@ Pe prima linie, afi\c sa\c ti num\u arul $K$ de pa\c si.
 Pe a doua linie, afi\c sa\c ti un \c sir de $K$ caractere reprezent\^ and mi\c sc\u arile lui Fireboy.
 Pe a treia linie, afi\c sa\c ti un \c sir de $K$ caractere reprezent\^ and mi\c sc\u arile lui Watergirl.
 
-Fiecare caracter de mi\c scare este unul din: \texttt{U} (sus), \texttt{D} (jos),
-\texttt{L} (st\^ anga), \texttt{R} (dreapta), \texttt{.} (stai pe loc).
+Fiecare caracter de mi\c scare este unul din:
+\texttt{U} (sus), \texttt{D} (jos), \texttt{L} (st\^ anga),
+\texttt{R} (dreapta), \texttt{.} (stai pe loc).
 
-Orice solu\c tie valid\u a cu cel mult $2 \cdot 10^5$ pa\c si este acceptat\u a (nu se cere num\u arul minim de pa\c si).
+Cele dou\u a \c siruri de mi\c sc\u ari trebuie s\u a aib\u a aceea\c si lungime $K$.
+La pasul $i$, se execut\u a simultan al $i$-lea caracter din \c sirul lui Fireboy
+\c si al $i$-lea caracter din \c sirul lui Watergirl.
 
-\subsection*{Constr\^ ang\^ eri}
+Orice solu\c tie valid\u a cu cel mult $2 \cdot 10^5$ pa\c si este acceptat\u a.
+Nu se cere num\u arul minim de pa\c si.
+
+\subsection*{Constr\^ angeri}
 
 \begin{itemize}
   \item $1 \leq N, M \leq 20$
@@ -106,16 +136,16 @@ Orice solu\c tie valid\u a cu cel mult $2 \cdot 10^5$ pa\c si este acceptat\u a 
   \item Se garanteaz\u a c\u a exist\u a o solu\c tie
 \end{itemize}
 
-\subsection*{Subtaskuri \c si Punctaj}
+\subsection*{Subtaskuri \c si Punctaje}
 
 \begin{center}
 \begin{tabular}{|c|c|c|}
 \hline
-\textbf{Subtask} & \textbf{Constr\^ ang\^ eri suplimentare} & \textbf{Punctaj} \\
+\textbf{Subtask} & \textbf{Constr\^ angeri suplimentare} & \textbf{Punctaj} \\
 \hline
-1 & $N, M \leq 6$; f\u ar\u a u\c si, ap\u a sau foc & 20 \\
-2 & F\u ar\u a ap\u a sau foc (pot exista u\c si) & 30 \\
-3 & F\u ar\u a constr\^ ang\^ eri suplimentare & 50 \\
+1 & $N, M \leq 6$; f\u ar\u a u\c si, ap\u a sau foc & 30 \\
+2 & F\u ar\u a ap\u a sau foc; exist\u a exact o pereche u\c s\u a--buton & 30 \\
+3 & F\u ar\u a constr\^ angeri suplimentare & 40 \\
 \hline
 \end{tabular}
 \end{center}
@@ -146,9 +176,21 @@ RRDRLDDRDDL
 \vspace{1em}
 
 \textbf{Explica\c tie:}
-Fireboy porne\c ste din \texttt{(0,2)} \c si Watergirl din \texttt{(0,0)} (indexare de la 0).
-La pa\c sul 7 (al 8-lea pas, indexat de la 0), Fireboy se afl\u a pe butonul \texttt{B2} la \texttt{(4,0)},
-iar Watergirl intr\u a pe u\c sa \texttt{U2} la \texttt{(4,3)} \^ in acela\c si pas.
-Ambii ajung la ie\c sirile lor (\texttt{IB} la \texttt{(5,1)} \c si \texttt{IG} la \texttt{(5,2)}) \^ in acela\c si pas.
+
+Fireboy porne\c ste din \texttt{(0,2)}, iar Watergirl porne\c ste din \texttt{(0,0)}
+(indexare de la $0$).
+
+La fiecare pas, se execut\u a simultan c\^ ate o mi\c scare pentru fiecare dintre cei doi
+juc\u atori. De exemplu, la un anumit pas, Fireboy poate alege s\u a se deplaseze \^ in jos,
+iar Watergirl poate alege s\u a stea pe loc.
+
+La pasul 7, adic\u a al 8-lea pas dac\u a pa\c sii sunt indexa\c ti de la $0$,
+Fireboy se afl\u a pe butonul \texttt{B2} de la pozi\c tia \texttt{(4,0)},
+iar Watergirl intr\u a pe u\c sa \texttt{U2} de la pozi\c tia \texttt{(4,3)}
+\^ in acela\c si moment de timp. Aceast\u a mutare este valid\u a deoarece, dup\u a aplicarea
+simultan\u a a celor dou\u a mi\c sc\u ari, Fireboy se afl\u a pe butonul corespunz\u ator u\c sii.
+
+Ambii ajung la ie\c sirile lor, \texttt{IB} la pozi\c tia \texttt{(5,1)} \c si
+\texttt{IG} la pozi\c tia \texttt{(5,2)}, \^ in acela\c si pas.
 
 \end{document}
