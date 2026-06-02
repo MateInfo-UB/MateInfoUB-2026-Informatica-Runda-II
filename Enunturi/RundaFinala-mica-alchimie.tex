@@ -31,6 +31,16 @@ columns=flexible,
 
 \section*{Mica Alchimie}
 
+\begin{center}
+    %{\LARGE \textbf{Problema Alchimie}}\\[1em]
+
+    \includegraphics[
+        width=0.92\textwidth,
+        max height=0.30\textheight,
+        keepaspectratio
+    ]{alchemy.png}
+\end{center}
+
 \subsection*{Enun\c t}
 
 Conform alchimi\c stilor medievali, universul este compus din patru elemente de baz\u a:
@@ -39,10 +49,10 @@ Plec\^ and de la aceste elemente, se pot realiza reac\c tii alchimice pentru a o
 
 Vi se d\u a o list\u a de $R$ reac\c tii, fiecare de forma:
 \begin{center}
-\texttt{elem$_1$ + elem$_2$ + $\ldots$ + elem$_k$ => rezultat}
+\texttt{elem$_1$ + elem$_2$ + $\ldots$ + elem$_C$ => rezultat}
 \end{center}
 care descrie c\u a, dac\u a ave\c ti simultan la dispozi\c tie elementele
-$\texttt{elem}_1, \texttt{elem}_2, \ldots, \texttt{elem}_k$,
+$\texttt{elem}_1, \texttt{elem}_2, \ldots, \texttt{elem}_C$,
 pute\c ti ob\c tine elementul \texttt{rezultat}.
 \textbf{Elementele nu se consum\u a} la aplicarea unei reac\c tii ---
 odat\u a ob\c tinut, un element r\u am\^ ane disponibil pentru reac\c tiile ulterioare.
@@ -55,7 +65,7 @@ pornind de la cele patru elemente de baz\u a, la ob\c tinerea elementului
 
 Prima linie con\c tine num\u arul \^ intreg $R$.
 Urmeaz\u a $R$ linii, fiecare descriind o reac\c tie \^ in formatul de mai sus.
-Niciun element nu apare de dou\u a ori pe partea st\^ ang\u a a aceleia\c si reac\c tii.
+Niciun element nu apare de dou\u a ori \^in partea st\^ ang\u a a aceleia\c si reac\c tii.
 
 \subsection*{Date de ie\c sire}
 
@@ -73,23 +83,23 @@ Orice secven\c t\u a valid\u a cu cel mult $R$ reac\c tii este acceptat\u a.
   \item $1 \leq R \leq 20\,000$
   \item Num\u arul total de elemente distincte este cel mult $N \leq 10\,000$
         (inclusiv cele patru elemente de baz\u a)
-  \item Fiecare reac\c tie are cel mult $C \leq 100$ elemente pe partea st\^ ang\u a
+  \item Fiecare reac\c tie are cel mult $C \leq 100$ elemente \^in partea st\^ ang\u a
   \item Numele elementelor sunt formate din litere mici ale alfabetului latin,
         cifre \c si cratim\u a (\texttt{-}), cu lungime de cel mult $20$ de caractere
   \item Se garanteaz\u a c\u a \textbf{piatra-filozofala} poate fi ob\c tinut\u a
         pornind de la cele patru elemente de baz\u a
 \end{itemize}
 
-\subsection*{Subtaskuri \c si Punctaj}
+\subsection*{Subtaskuri \c si Punctaje}
 
 \begin{center}
 \begin{tabular}{|c|c|c|}
 \hline
-\textbf{Subtask} & \textbf{Constr\^ ang\^ eri suplimentare} & \textbf{Punctaj} \\
+\textbf{Subtask} & \textbf{Constr\^ angeri suplimentare} & \textbf{Punctaj} \\
 \hline
 1 & $R \leq 50$, $N \leq 50$ & 10 \\
-2 & Fiecare reac\c tie are exact un element pe partea st\^ ang\u a ($k = 1$) & 30 \\
-3 & F\u ar\u a constr\^ ang\^ eri suplimentare & 60 \\
+2 & Fiecare reac\c tie are exact un element \^in partea st\^ ang\u a ($C = 1$) & 30 \\
+3 & F\u ar\u a constr\^ angeri suplimentare & 60 \\
 \hline
 \end{tabular}
 \end{center}
